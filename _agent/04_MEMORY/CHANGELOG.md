@@ -9,3 +9,4 @@
 | 08.12.2026 | TASKS, 1_WEBDESIGN | Öffnungszeiten sichtbar live (Kontakt, Footer 84+560); Aufgabe 20 erledigt |
 | 08.12.2026 | 01_KNOWLEDGE/WETTBEWERB.md, INDEX | Konkurrenzcheck angelegt |
 | 08.12.2026 | 4_GOOGLE_ADS | Lernphase nur Conv-Max; Regeln Konkurrenz-Kampagne |
+| 08.12.2026 | DECISIONS | Gebote Konkurrenz-Kampagne 1,20 € |
