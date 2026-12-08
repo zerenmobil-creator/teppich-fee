@@ -9,6 +9,7 @@ Pfade sind relativ zu `_agent/`. Medienpfade sind relativ zur Repo-Wurzel.
 | INDEX.md | diese Übersicht | immer |
 | 01_KNOWLEDGE/COMPANY.md | Firma, Abgrenzung zu anderen Geschäften | Fragen zur Zuständigkeit |
 | 01_KNOWLEDGE/BRANDS.md | Marke, Kanäle, IDs, Preise, Leistungen, NAP | jede Inhaltsarbeit |
+| 01_KNOWLEDGE/ZIELE.md | Wochenziel, Messzahlen, offene Geschäftsziele | Berichte, Planung, „Was steht an?“ |
 | 01_KNOWLEDGE/WETTBEWERB.md | Mitbewerber, Preise, Unterschiede | Ads, Positionierung, Preise |
 | 01_KNOWLEDGE/CONTACTS.md | Ansprechpartner | Rückfragen, Freigaben |
 | 02_STANDARDS/DESIGN.md | Farben, Schriften, Bildregeln | Grafik, Webdesign, Social |
@@ -41,7 +42,8 @@ Pfade sind relativ zu `_agent/`. Medienpfade sind relativ zur Repo-Wurzel.
 - **Auftrags-App (Bereich 7):** 7_AUFTRAGS_APP, COMPANY, TOOLS
 - **KI-Bild oder KI-Video:** DESIGN, APPROVALS, TOOLS
 - **Mail an Dritte:** CONTACTS, APPROVALS
-- **„Was steht an?“:** TASKS, AUTOMATIONS
+- **„Was steht an?“:** TASKS, AUTOMATIONS, ZIELE
+- **Wochenbericht:** ZIELE, 2_SEO
 - **Sitzungsbeginn:** nur AGENT.md und INDEX.md
 
 ## Pflegeregeln

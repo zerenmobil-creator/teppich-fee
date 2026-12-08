@@ -11,3 +11,4 @@
 | 08.12.2026 | 4_GOOGLE_ADS | Lernphase nur Conv-Max; Regeln Konkurrenz-Kampagne |
 | 08.12.2026 | DECISIONS | Gebote Konkurrenz-Kampagne 1,20 € |
 | 08.12.2026 | TASKS, DECISIONS | Zielseite Preisvergleich (Entwurf) |
+| 08.12.2026 | ZIELE (neu), INDEX, AUTOMATIONS, DECISIONS | Wochenziel festgelegt, Abgleich im SEO-Wochenbericht |
