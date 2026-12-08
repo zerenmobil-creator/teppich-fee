@@ -21,14 +21,13 @@
 | 16 | 4 Ads | Assets-Entwurf (Sitelinks, Callouts) umsetzen | Entwurf liegt vor | Cem |
 | 17 | 5 Social | Beiträge für Urinflecken, Kosten, Teppichart-Seiten vorschlagen | offen | Claude |
 | 18 | 6 Auftragsliste | läuft | – | – |
-| 19 | 7 App | Welche Auftrags-App, welche Schnittstelle | offen | Cem |
+| 19 | 7 App | Auftrags-App: Zugriffsweg (API oder DB), Felder und Richtung klären | offen | Cem/Claude |
 
 ## Fragen an Cem
 - Repo privat stellen? (siehe Nr. 1)
-- Push direkt auf `main` erlauben oder weiter über Pull Requests?
 - Unsichtbare SEO-Technik ohne Einzelfreigabe live stellen (Backup + berichten)?
 - Kommen Kunden vor Ort oder nur Abholservice (Servicegebiet im Google-Profil)?
-- Welche Auftrags-App, und was soll die Schnittstelle tun?
+- Auftrags-App: Hat sie eine API oder nur die Datenbank? Was soll übergeben werden (online, manuell, beides)?
 - Werbebudget und Zeitrahmen?
 - Hashtags für Social Media?
 

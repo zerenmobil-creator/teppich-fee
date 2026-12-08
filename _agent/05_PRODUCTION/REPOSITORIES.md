@@ -1,7 +1,7 @@
 # REPOSITORIES – Repo, Branches, Umgebung
 
 - **Repo:** `zerenmobil-creator/teppich-fee` ⚠️ derzeit öffentlich, soll privat werden (TASKS Nr. 1).
-- **Hauptbranch:** `main`. Arbeit über Branch + Pull Request, bis Cem Direkt-Push freigibt.
+- **Hauptbranch:** `main`. Push auf `main` erlaubt (siehe `APPROVALS.md`). Wo die Umgebung nur einen Arbeitsbranch zulässt: Branch pushen und in `main` übernehmen.
 - **Cloud-Umgebung:** ⚠️ eigene Umgebung „Teppich-Fee“ geplant (nur teppich-fee.de freigeben, WP-Anwendungspasswort als Netzwerk-Secret für den Host). Bis dahin: teppich-fee.de aus der Standardumgebung nur lesend per WebFetch.
 - **Inhalt außerhalb von `_agent/`:**
   - `UEBERGABE.md` – Stand 07.12.2026 (wird nach und nach in `06_BEREICHE/` überführt; danach nach `99_ARCHIVE/`)

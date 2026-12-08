@@ -4,7 +4,8 @@
 Aufträge (online und manuell) an die Auftrags-App übergeben, die sie weiterverarbeitet. ✅ (Cem, 07.12.2026)
 
 ## Stand
-- ⚠️ Noch offen: welche App, welche Daten, in welche Richtung, wie oft.
+- ✅ Eigene App von Cem, mit Claude programmiert, läuft auf dem All-Inkl-Server mit eigener Datenbank (Cem, 08.12.2026).
+- ⚠️ Noch offen: Zugriffsweg (API oder direkt DB), welche Daten, in welche Richtung, wie oft. Zugangsdaten nur als Secret, nie im Repo.
 - Feste Regel: Daten von Teppich-Fee und anderen Geschäften bleiben in der App strikt getrennt.
 
 ## Mögliche Quellen
@@ -12,5 +13,5 @@ Aufträge (online und manuell) an die Auftrags-App übergeben, die sie weiterver
 - Manuelle Auftragsliste (Bereich 6)
 
 ## Offene Fragen an Cem
-- Name der App, gibt es eine API oder einen Import (CSV)?
+- Gibt es eine API oder einen Import (CSV), oder nur die Datenbank? Wo liegt der Quellcode?
 - Welche Felder braucht die App?

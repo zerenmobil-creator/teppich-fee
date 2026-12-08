@@ -13,7 +13,7 @@
 | Unternehmensprofile, Verzeichnis-Einträge | vorbereiten (Datenblatt); Absenden/Ändern durch Cem oder nach Freigabe ⚠️ |
 | Auftragsliste: Auftrag eintragen | Generalfreigabe, wenn Cem den Auftrag schickt ✅ |
 | Auftrags-App: Daten lesen oder schreiben | vorher Cem (noch nicht festgelegt) ⚠️ |
-| Push auf `main` | ⚠️ von Cem zu entscheiden (Vorschlag: nach jedem Arbeitsblock, nur Fast-Forward, kein Force-Push). Bis dahin über Branch + Pull Request |
+| Push auf `main` | ohne Rückfrage nach jedem Arbeitsblock; vorher `main` holen, nur Fast-Forward, kein Force-Push; bei Konflikten stoppen und melden ✅ (Cem, 08.12.2026) |
 | Dateien oder Repos löschen, umstrukturieren | vorher Cem |
 | KI-Generierung mit Kosten | nach Rücksprache |
 | Mails oder Nachrichten an Dritte | vorher Freigabe |
