@@ -24,6 +24,8 @@
 | 21 | 1 Webdesign | Zielseite „Preisvergleich“ für Mitbewerber-Suchen (ohne Namen); Entwurf in Projektdateien `webdesign/entwurf-preisvergleich/`; danach Konkurrenz-Anzeigen darauf zeigen lassen | wartet auf Freigabe | Cem |
 | 19 | 7 App | Auftrags-App: API-Beschreibung/Quellcode bereitstellen, dann Felder und Richtung klären | wartet auf Quellcode | Cem |
 
+| 21 | 1 Webdesign | Paket „Feenschliff“ (+7 €/m²) ins Buchungs-Plugin „Teppichfee Bestellformular“ (Pakete fest im Code: functions.php tf_packages, class-tf-form.php pkgRates, class-tf-settings.php, templates/form.php Icons) + Vorher-Nachher-Bild | wartet auf Plugin-Freigabe + Foto-Bestätigung | Claude |
+
 ## Fragen an Cem
 - Unsichtbare SEO-Technik ohne Einzelfreigabe live stellen (Backup + berichten)?
 - Kommen Kunden vor Ort oder nur Abholservice (Servicegebiet im Google-Profil)?
