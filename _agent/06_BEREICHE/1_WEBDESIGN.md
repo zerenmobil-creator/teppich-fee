@@ -14,7 +14,7 @@ Saubere, einheitliche Webseite, die auf dem Handy zur Buchung, zum Anruf oder zu
 - Schema 1246: openingHoursSpecification Mo–Fr 9–17 Uhr (08.12.; vorher fälschlich Mo–Fr 8–18 + Sa 9–14). Backup: Entwurf 4065.
 - Öffnungszeiten sichtbar (08.12., Freigabe Cem): Kontakt 3578 Widget 4cddc34 „Rufen Sie uns an: Montag bis Freitag, 9–17 Uhr.“; Footer 84 Zeile `.tfv-oz` in tfv0001; Footer 560 neues HTML-Widget tfoz560. Backups: Entwürfe 4066 (84), 4067 (560), 4068 (3578).
 - Buchungs-Plugin „Teppichfee Bestellformular“ 1.0.8 um Paket `shave` „Feenschliff“ (Preis in Einstellungen, aktuell 5 €/m²) erweitert (08.12.): functions.php (tf_packages, Defaults, tf_feenschliff_live), class-tf-settings.php, class-tf-form.php, templates/form.php. Backups als Entwürfe (Elementor-Code) 4072–4075. Live für alle seit 08.12. (tf_feenschliff_live() gibt true zurück); „Deine Bestellung“ → „Ihre Bestellung“ in templates/form.php. Achtung: Plugin-Update würde das überschreiben.
-- Wollteppich-Seite 3761: Abschnitt „Feenschliff“ mit Vorher/Nachher (4076/4077) vor „Pflege zwischen den Reinigungen“ (08.12., Freigabe Cem). Backup: Entwurf 4080.
+- Wollteppich-Seite 3761: Abschnitt „Feenschliff“ mit Vorher/Nachher (4076/4077) vor „Pflege zwischen den Reinigungen“ (08.12., Freigabe Cem). Backup: Entwurf 4080. SEO (08.12.): H2 „Wollteppich fusselt? …“, Satz „Teppich scheren oder rasieren“, FAQ-Frage + FAQPage-Schema; Links von Handwäsche 879 (Widget tfshanh) und Berber 3759 auf #feenschliff. Backups 4082, 4084, 4085.
 
 ## Regeln
 - Ablauf: `02_STANDARDS/WORKFLOWS.md` → „Webseite ändern“. Freigaben: `APPROVALS.md`.
