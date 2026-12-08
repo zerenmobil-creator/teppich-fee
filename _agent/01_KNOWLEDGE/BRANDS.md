@@ -14,6 +14,7 @@ IDs sind keine Zugangsdaten.
 ## Belegte Angebote (Quelle: teppich-fee.de, Cem) ✅
 - Vollautomatische Reinigung (vollautomatische Waschstraße): 8 €/m², inkl. MwSt.
 - Handwäsche (Orient, Berber, handgeknüpft): 16 €/m², inkl. MwSt.
+- Zusatzpaket Feenschliff (abstehende Fasern/Flusen abscheren): +5 €/m² ✅ (Cem, 08.12.2026)
 - Mindestbestellwert 50 €; in einigen Orten 80 € (z. B. Langen, PLZ 63225). Nie „70 €“.
 - Kostenlose Abholung und Lieferung, fertig in 3–5 Werktagen.
 - Abholbestätigung per WhatsApp; Kosten werden vorher besprochen.

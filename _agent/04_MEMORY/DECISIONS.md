@@ -13,4 +13,4 @@
 | 08.12.2026 | Konkurrenz-Kampagne: Max. CPC Runte, Röver, Ersu 0,80 → 1,20 €; Rest 0,80 €; Budget bleibt 10 €/Tag. Prüfen in 2–3 Wochen, unter ~50 €/Auftrag → 1,40 € | Cem |
 | 08.12.2026 | Preisvergleich nur ohne Namen von Mitbewerbern; keine getarnte „neutrale“ Vergleichsseite (UWG § 5a) | Claude-Empfehlung, Cem zu bestätigen |
 | 08.12.2026 | Wochenziel: jede Woche besser als die Vorwoche, alle Städte und Keywords; Ausschläge nach unten okay (`01_KNOWLEDGE/ZIELE.md`) | Cem |
-| 08.12.2026 | Zusatzpaket „Feenschliff“ (Teppich rasieren/Flusen entfernen) für 7 €/m², für Teppiche, die es brauchen | Cem |
+| 08.12.2026 | Zusatzpaket „Feenschliff“ (Teppich rasieren/Flusen entfernen) für 7 €/m², am selben Tag auf 5 €/m² gesenkt, für Teppiche, die es brauchen | Cem |

@@ -17,3 +17,4 @@
 | 08.12.2026 | DECISIONS, TASKS | Feenschliff 7 €/m² entschieden, Umsetzung geplant |
 | 08.12.2026 | TASKS, 1_WEBDESIGN | Feenschliff im Plugin (Admin-Vorschau) |
 | 08.12.2026 | TASKS, 1_WEBDESIGN, ASSETS_INDEX | Feenschliff live, Medien 4076/4077, Entwurf Wollteppich-Abschnitt |
+| 08.12.2026 | DECISIONS, BRANDS, 1_WEBDESIGN | Feenschliff 5 €/m² |
