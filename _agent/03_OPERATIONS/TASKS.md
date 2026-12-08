@@ -21,10 +21,10 @@
 | 16 | 4 Ads | Assets-Entwurf (Sitelinks, Callouts) umsetzen | Entwurf liegt vor | Cem |
 | 17 | 5 Social | Beiträge für Urinflecken, Kosten, Teppichart-Seiten vorschlagen | offen | Claude |
 | 18 | 6 Auftragsliste | läuft | – | – |
-| 21 | 1 Webdesign | Feenschliff im Buchungs-Plugin eingebaut, nur für Admins sichtbar (Test ok: Handwäsche 6 m² + Feenschliff = 138 €). Live schalten = Option `tf_feenschliff_live` auf '1'. Offen: Cems „Ja“, Foto-Bestätigung 59746/59744, Vorher-Nachher-Bild in Infotext/Handwäsche-Seite | wartet auf Cem | Claude |
+| 21 | 1 Webdesign | Feenschliff-Abschnitt (Vorher/Nachher, Medien 4076/4077) auf Wollteppich-Seite 3761 vor „Pflege…“ – Entwurf als Seite 4078 | wartet auf „Ja“ | Claude |
 | 19 | 7 App | Auftrags-App: API-Beschreibung/Quellcode bereitstellen, dann Felder und Richtung klären | wartet auf Quellcode | Cem |
 
-| 21 | 1 Webdesign | Feenschliff im Buchungs-Plugin eingebaut, nur für Admins sichtbar (Test ok: Handwäsche 6 m² + Feenschliff = 138 €). Live schalten = Option `tf_feenschliff_live` auf '1'. Offen: Cems „Ja“, Foto-Bestätigung 59746/59744, Vorher-Nachher-Bild in Infotext/Handwäsche-Seite | wartet auf Cem | Claude |
+| 21 | 1 Webdesign | Feenschliff-Abschnitt (Vorher/Nachher, Medien 4076/4077) auf Wollteppich-Seite 3761 vor „Pflege…“ – Entwurf als Seite 4078 | wartet auf „Ja“ | Claude |
 
 ## Fragen an Cem
 - Unsichtbare SEO-Technik ohne Einzelfreigabe live stellen (Backup + berichten)?

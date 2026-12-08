@@ -12,3 +12,4 @@
 
 ## Ordner
 - `fertig/posts/`, `fertig/reels/` – fertige Social-Medien
+- Feenschliff Vorher/Nachher (Wollteppich, Cem 08.12.2026, nur zugeschnitten): Medien 4076 (vorher), 4077 (nachher), je 563×562.

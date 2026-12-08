@@ -16,3 +16,4 @@
 | 08.12.2026 | ZIELE | Top-30-Keywords-Tabelle im Wochenbericht |
 | 08.12.2026 | DECISIONS, TASKS | Feenschliff 7 €/m² entschieden, Umsetzung geplant |
 | 08.12.2026 | TASKS, 1_WEBDESIGN | Feenschliff im Plugin (Admin-Vorschau) |
+| 08.12.2026 | TASKS, 1_WEBDESIGN, ASSETS_INDEX | Feenschliff live, Medien 4076/4077, Entwurf Wollteppich-Abschnitt |
