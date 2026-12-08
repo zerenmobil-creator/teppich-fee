@@ -17,3 +17,11 @@ Reparatur (Fransen, Kanten), Seide, Polster, Teppichboden, Siegel (DTV, Qualitä
 
 ## Hinweis
 „sapur“ ist kein Wettbewerber, sondern der Teppichreiniger zum Ausleihen bei dm.
+
+## SEO-Sicht: Google „teppichreinigung frankfurt“ (geprüft 09.12.2026, 0 Uhr)
+- Karten-Block: Runte (4,7★, 151 Bewertungen, Adresse Frankfurt), Clean Up (5,0★, 50), VCleaning (5,0★, 120). Alle mit Adresse in Frankfurt.
+- Top-Webergebnisse: runte-teppichreinigung.de/frankfurt, jl-clean.de/frankfurt (70 km Umkreis), threebestrated.de, roever-teppichreinigung.de/frankfurt (gleiche Tel. wie Runte → gleiche Firma, 2 Domains), teppichreinigung-frankfurt.de + teppichreparatur-frankfurt.de (OTA, Domains mit Suchbegriff), ege-teppichreinigung.de, cleanwhale.de, teppich-rezai.de (eigene Stadtteil-Seiten, z. B. Praunheim).
+- KI-Übersicht nennt Richtpreise 13–22 €/m² und Mindestauftrag 60–80 € → Teppich-Fee (8 €/16 €) ist klar günstiger; stärkstes Argument für Preis-Suchbegriffe.
+- Teppich-Fee: Pos. ~59 (28 Tage), 102 Impressionen, 1 Klick.
+- Lücken der Konkurrenz: kaum transparente Festpreise (Runte ja, andere „auf Anfrage“), wenig Ratgeber-Inhalte. Stärke der Konkurrenz: Adresse in Frankfurt, viele Bewertungen, alte Domains.
+- Häufige Folgesuchen: Frankfurt + Preise / günstig / Abholung / Sachsenhausen / Bornheim / Höchst.
