@@ -21,3 +21,4 @@
 | 08.12.2026 | TASKS, 1_WEBDESIGN | Feenschliff-Abschnitt Wollteppich-Seite live |
 | 08.12.2026 | 1_WEBDESIGN | Feenschliff SEO-Ergänzungen |
 | 08.12.2026 | TASKS | Ratgeber-Entwurf Wollteppich fusselt |
+| 08.12.2026 | TASKS, 2_SEO | Ratgeber 4087 veröffentlicht, in 1451 verlinkt (Backup 4089 o. ä.) |

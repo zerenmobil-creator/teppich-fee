@@ -5,7 +5,7 @@ Mehr organische Anfragen außerhalb der Markensuche, vor allem lokal und zu Kost
 
 ## Stand (08.12.2026) ✅
 - 56–57 Ortsseiten `/teppichreinigung-<ort>/`, alle individuell (Frankfurt 3591, Wiesbaden 3592, Mainz 3593, Offenbach 3594, Darmstadt 3595, Rodgau 3752, Maintal 3753); Footer 84 „Einsatzgebiete“; areaServed in Schnipsel 1246.
-- Ratgeber (Kat. 43): 3625 Urinflecken, 3626 Wie oft, 3627 Handwäsche vs. Maschine, 3703 Kosten, 3821 Hundehaare, 3823 Rotwein/Kaffee, 3825 Milben. Übersicht Seite 1451 „Wissenswertes“.
+- Ratgeber (Kat. 43): 4087 Wollteppich fusselt (8.12.), 3625 Urinflecken, 3626 Wie oft, 3627 Handwäsche vs. Maschine, 3703 Kosten, 3821 Hundehaare, 3823 Rotwein/Kaffee, 3825 Milben. Übersicht Seite 1451 „Wissenswertes“.
 - Teppichart-Seiten: 3758 Orient, 3759 Berber, 3760 Shaggy, 3761 Wolle, 3762 Kinderteppich (verlinkt aus 1451 und 1467).
 - FAQ-Seite 3686. Schema: Firma, FAQ, Artikel, Video.
 - Technik: www → ohne www (301), /elementor-2704/ → /ueber-uns/ (301), drop-off-locations noindex.

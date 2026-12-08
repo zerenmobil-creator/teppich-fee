@@ -24,7 +24,8 @@
 | 19 | 7 App | Auftrags-App: API-Beschreibung/Quellcode bereitstellen, dann Felder und Richtung klären | wartet auf Quellcode | Cem |
 
 
-| 22 | 2 SEO | Ratgeber „Wollteppich fusselt“ (Entwurf 4087, Skript werkzeuge/rat/feenschliff.py) – nach „Ja“ veröffentlichen, in 1451 verlinken, Social-Beitrag vorschlagen | wartet auf „Ja“ | Claude |
+| 22 | 5 Social | Beitrag zum Ratgeber „Wollteppich fusselt“ (Post 4087) – Vorschlag an Cem 08.12., Karussell Medien 4076/4077 | wartet auf „Ja“ | Claude |
+| 23 | 2 SEO | Wissenswertes 1451 (Widget 4db9d0b) listet nur 4 Ratgeber + Wollteppich fusselt; Milben, Hundehaare, Rotwein, Kosten fehlen | Vorschlag | Claude |
 
 ## Fragen an Cem
 - Unsichtbare SEO-Technik ohne Einzelfreigabe live stellen (Backup + berichten)?
