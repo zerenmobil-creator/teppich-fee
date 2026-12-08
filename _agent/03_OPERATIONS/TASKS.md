@@ -4,7 +4,7 @@
 | Nr. | Bereich | Aufgabe | Status | Wer |
 |---|---|---|---|---|
 | 1 | Agent | Repo auf privat stellen (enthält Konto-IDs und Geschäftsdetails) | offen | Cem |
-| 2 | Agent | Cloud-Umgebung „Teppich-Fee“ nur mit teppich-fee.de + WP-Anwendungspasswort anlegen | offen | Cem |
+| 2 | Agent | (Alternative läuft: Claude in Chrome, Cem im WP-Admin eingeloggt) Cloud-Umgebung „Teppich-Fee“ nur mit teppich-fee.de + WP-Anwendungspasswort anlegen | offen | Cem |
 | 3 | Agent | Startprompt (Zugangsprüfung) ausführen, Ergebnis in TOOLS.md | offen | Claude |
 | 4 | Agent | Skill `.claude/skills/teppichfee` auf Verweise nach `_agent/` verschlanken (doppelte Regeln) | offen, nach Freigabe | Claude |
 | 5 | 1 Webdesign | Buchungs-Plugin: „Reinigungsmaschine aufgelegt“ → „vollautomatische Waschstraße aufgelegt“; „du“ → „Sie“ | offen | Cem (WP-Admin) |
@@ -15,7 +15,7 @@
 | 10 | 2 SEO | /preise/ → Link auf Ratgeber 3703; 80-€-Orte einheitlich formulieren | offen | Claude |
 | 11 | 2 SEO | Search Console: info@teppich-fee.de als Inhaber; falsche Sitemap-Einträge entfernen | offen | Cem |
 | 12 | 2 SEO | Kategorie Ratgeber: Beschreibung kürzen; Lexikon 12 Arten „auf Anfrage“; Kita-Seite Aussage prüfen | offen | Claude/Cem |
-| 20 | 1 Webdesign | Öffnungszeiten Mo–Fr 9–17 Uhr auf Webseite (Schema 1246, Footer 84+560, Kontakt, Kelkheim) – vorbereitet in `05_PRODUCTION/vorbereitet/2026-12-08_oeffnungszeiten.md` | wartet auf Schreibzugriff (Nr. 2) | Claude |
+| 20 | 1 Webdesign | Öffnungszeiten sichtbar: Kontaktseite (Widget 4cddc34) + Zeile unter Vorteilen in Footer 84 (tfv0001) und 560 – Vorschau an Cem 08.12. | wartet auf „Ja“ | Claude |
 | 13 | 3 Profile | Google: Name „Teppich-Fee“ ohne Ort, Adresse Kelkheim, Hauptinhaber info@teppich-fee.de, Öffnungszeiten | offen | Cem |
 | 14 | 3 Profile | Apple Business Connect: Name korrigieren, DNS-TXT-Bestätigung | läuft | Cem |
 | 15 | 3 Profile | Bing Places (Import aus Google), dann Verzeichnisse; Datenblatt zum Kopieren | offen | Claude bereitet vor |

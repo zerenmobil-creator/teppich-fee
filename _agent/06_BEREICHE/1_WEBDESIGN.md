@@ -11,6 +11,8 @@ Saubere, einheitliche Webseite, die auf dem Handy zur Buchung, zum Anruf oder zu
 - Zahlungsarten-Seite neu, im Menü verlinkt.
 - Alte Seiten (Handwäsche, Vollautomatisch, Pflegehinweise, Versandarten, Warenkorb, Zahlungsarten) im einheitlichen Layout mit FAQ und Buchen-Button.
 
+- Schema 1246: openingHoursSpecification Mo–Fr 9–17 Uhr (08.12.; vorher fälschlich Mo–Fr 8–18 + Sa 9–14). Backup: Entwurf 4065.
+
 ## Regeln
 - Ablauf: `02_STANDARDS/WORKFLOWS.md` → „Webseite ändern“. Freigaben: `APPROVALS.md`.
 - Nur sinnvolle Korrekturen, keine reine Kosmetik.
