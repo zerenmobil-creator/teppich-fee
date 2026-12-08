@@ -1,0 +1,28 @@
+# BRANDS – Marke, Kanäle, belegte Fakten
+IDs sind keine Zugangsdaten.
+
+## Teppich-Fee
+- **Art:** Teppichreinigung mit Abholservice für Privatkunden ✅
+- **NAP (überall identisch verwenden):** Teppich-Fee Teppichreinigung · Großer Haingraben 9, 65779 Kelkheim (Taunus) · 0172 517 22 53 (auch WhatsApp) · info@teppich-fee.de ✅ (Quelle: teppich-fee.de, Cem)
+- **Website:** https://teppich-fee.de (WordPress, Elementor Pro, WooCommerce) ✅
+- **Buchung:** https://teppich-fee.de/teppichreinigung-buchen/ ✅
+- **Facebook + Instagram:** über Metricool-Marke „Teppich Fee“ (ID 8251057) ✅
+- **Google-Unternehmensprofil:** vorhanden, Name und Inhaber werden korrigiert (siehe `06_BEREICHE/3_UNTERNEHMENSPROFILE.md`) ⚠️
+- **Bewertungen:** Google 5,0 ⚠️ Anzahl ändert sich, vor Verwendung prüfen (Stand 8.12.: 18)
+
+## Belegte Angebote (Quelle: teppich-fee.de, Cem) ✅
+- Vollautomatische Reinigung (vollautomatische Waschstraße): 8 €/m², inkl. MwSt.
+- Handwäsche (Orient, Berber, handgeknüpft): 16 €/m², inkl. MwSt.
+- Mindestbestellwert 50 €; in einigen Orten 80 € (z. B. Langen, PLZ 63225). Nie „70 €“.
+- Kostenlose Abholung und Lieferung, fertig in 3–5 Werktagen.
+- Abholbestätigung per WhatsApp; Kosten werden vorher besprochen.
+- Zahlung: bar bei Abholung oder Lieferung, Kreditkarte, Apple Pay, Klarna, Überweisung.
+
+## Was gereinigt wird ✅
+- Ja: Perser/Orient, Wolle, Berber, Nepal, Shaggy, Kinderteppiche.
+- Nein: Seide, antike Teppiche, Jute/Kokos/Sisal, Flokati, Teppichboden.
+- Beschädigte Teppiche nur „auf eigene Gefahr“.
+- Nie „wie neu“ versprechen.
+
+## Einsatzgebiet ✅
+- Rund um Kelkheim (Taunus), u. a. Frankfurt, Wiesbaden, Mainz, Offenbach, Darmstadt; 56–57 Ortsseiten auf der Webseite (Liste: `werkzeuge/ort2/towns.py`).

@@ -1,0 +1,10 @@
+# DECISIONS
+| Datum | Entscheidung | Wer |
+|---|---|---|
+| 07.12.2026 | Teppich-Fee läuft eigenständig; Daten anderer Geschäfte strikt getrennt | Cem |
+| 07.12.2026 | Je Bereich (1–7) ein eigener Arbeitsstrang | Cem |
+| 07.12.2026 | Auftragsliste nur 4 Spalten: Datum, Name, Kanal (WhatsApp/Anruf), Betrag €; keine Zusatzblätter ungefragt | Cem |
+| bis 07.12.2026 | Google Ads: nidderau/bruchköbel bleiben ausgeschlossen; „teppich reinigen“ nicht pausieren, Ausschluss bleibt; Frankfurt-Radius 35 km; kein AI Max | Cem |
+| 07.12.2026 | Google Ads: Claude ändert nichts im Konto; Cem setzt nach Anleitung um | Cem |
+| 08.12.2026 | GA4-Ereignisse (Buchung, whatsapp_click, anruf_click) NICHT in Google Ads importieren (Doppelzählung) | Cem/Claude |
+| 08.12.2026 | Wissensbasis nach Agent-Anleitung in `_agent/` aufgebaut, mit den 7 Bereichen als `06_BEREICHE/` | Cem |
