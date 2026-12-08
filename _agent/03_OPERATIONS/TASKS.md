@@ -3,6 +3,7 @@
 ## Offen
 | Nr. | Bereich | Aufgabe | Status | Wer |
 |---|---|---|---|---|
+| 1 | Agent | Repo auf privat stellen (GitHub zeigt noch „public“) | offen | Cem |
 | 2 | Agent | (Alternative läuft: Claude in Chrome, Cem im WP-Admin eingeloggt) Cloud-Umgebung „Teppich-Fee“ nur mit teppich-fee.de + WP-Anwendungspasswort anlegen | offen | Cem |
 | 3 | Agent | Startprompt (Zugangsprüfung) ausführen, Ergebnis in TOOLS.md | offen | Claude |
 | 4 | Agent | Skill `.claude/skills/teppichfee` auf Verweise nach `_agent/` verschlanken (doppelte Regeln) | offen, nach Freigabe | Claude |
