@@ -15,7 +15,6 @@
 | 10 | 2 SEO | /preise/ → Link auf Ratgeber 3703; 80-€-Orte einheitlich formulieren | offen | Claude |
 | 11 | 2 SEO | Search Console: info@teppich-fee.de als Inhaber; falsche Sitemap-Einträge entfernen | offen | Cem |
 | 12 | 2 SEO | Kategorie Ratgeber: Beschreibung kürzen; Lexikon 12 Arten „auf Anfrage“; Kita-Seite Aussage prüfen | offen | Claude/Cem |
-| 20 | 1 Webdesign | Öffnungszeiten sichtbar: Kontaktseite (Widget 4cddc34) + Zeile unter Vorteilen in Footer 84 (tfv0001) und 560 – Vorschau an Cem 08.12. | wartet auf „Ja“ | Claude |
 | 13 | 3 Profile | Google: Name „Teppich-Fee“ ohne Ort, Adresse Kelkheim, Hauptinhaber info@teppich-fee.de, Öffnungszeiten | offen | Cem |
 | 14 | 3 Profile | Apple Business Connect: Name korrigieren, DNS-TXT-Bestätigung | läuft | Cem |
 | 15 | 3 Profile | Bing Places (Import aus Google), dann Verzeichnisse; Datenblatt zum Kopieren | offen | Claude bereitet vor |
