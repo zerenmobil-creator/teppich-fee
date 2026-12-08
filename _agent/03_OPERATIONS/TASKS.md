@@ -24,6 +24,8 @@
 | 19 | 7 App | Auftrags-App: API-Beschreibung/Quellcode bereitstellen, dann Felder und Richtung klären | wartet auf Quellcode | Cem |
 
 
+| 22 | 2 SEO | Ratgeber „Wollteppich fusselt“ (Entwurf 4087, Skript werkzeuge/rat/feenschliff.py) – nach „Ja“ veröffentlichen, in 1451 verlinken, Social-Beitrag vorschlagen | wartet auf „Ja“ | Claude |
+
 ## Fragen an Cem
 - Unsichtbare SEO-Technik ohne Einzelfreigabe live stellen (Backup + berichten)?
 - Kommen Kunden vor Ort oder nur Abholservice (Servicegebiet im Google-Profil)?

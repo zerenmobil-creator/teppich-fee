@@ -20,3 +20,4 @@
 | 08.12.2026 | DECISIONS, BRANDS, 1_WEBDESIGN | Feenschliff 5 €/m² |
 | 08.12.2026 | TASKS, 1_WEBDESIGN | Feenschliff-Abschnitt Wollteppich-Seite live |
 | 08.12.2026 | 1_WEBDESIGN | Feenschliff SEO-Ergänzungen |
+| 08.12.2026 | TASKS | Ratgeber-Entwurf Wollteppich fusselt |
