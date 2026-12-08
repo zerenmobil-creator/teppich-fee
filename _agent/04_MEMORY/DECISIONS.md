@@ -14,3 +14,4 @@
 | 08.12.2026 | Preisvergleich nur ohne Namen von Mitbewerbern; keine getarnte „neutrale“ Vergleichsseite (UWG § 5a) | Claude-Empfehlung, Cem zu bestätigen |
 | 08.12.2026 | Wochenziel: jede Woche besser als die Vorwoche, alle Städte und Keywords; Ausschläge nach unten okay (`01_KNOWLEDGE/ZIELE.md`) | Cem |
 | 08.12.2026 | Zusatzpaket „Feenschliff“ (Teppich rasieren/Flusen entfernen) für 7 €/m², am selben Tag auf 5 €/m² gesenkt, für Teppiche, die es brauchen | Cem |
+| 09.12.2026 | Fokus-Gebiete (SEO + Ads): Route 1 = ab Frankfurt Miquelallee die A5 runter bis Darmstadt inkl. angrenzender Orte (Cem fährt Di–Fr mit dem Bus ab Frankfurt). Route 2 = kompletter Taunus. Frankfurt selbst bleibt wichtig (Cem vor Ort). Ziel: genug Kunden, Stadt egal. Keyword-Planer-Zahlen siehe `06_BEREICHE/2_SEO.md` | Cem |

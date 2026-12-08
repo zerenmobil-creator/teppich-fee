@@ -25,3 +25,6 @@ Skill „teppichfee-seo“ (Wochenbericht) · Skripte in `werkzeuge/`.
 
 ## Offene Aufgaben
 Siehe `03_OPERATIONS/TASKS.md`, Bereich 2.
+
+## Suchvolumen je Ort (Keyword-Planer, „teppichreinigung <ort>“, Ø/Monat, Gebot oben, 09.12.2026)
+Frankfurt 880 / 4,49 € · Darmstadt 590 / 2,78 € · Wiesbaden 480 / 2,89 € · Mainz 480 / 2,89 € · Offenbach 320 / 3,31 € · Hanau 320 / 3,23 € · Bad Homburg 170 / 2,07 € · Bad Vilbel 170 / 3,31 € · Kronberg 170 / – · Bad Nauheim 110 / 1,38 € · Rüsselsheim 110 / 1,24 € · Friedberg 70 · Limburg 70 / 1,47 € · Weiterstadt 70 / – · Dreieich 40 · Neu-Isenburg, Oberursel, Rodgau, Friedrichsdorf, Usingen je 30 · Kelkheim, Hofheim, Bad Soden, Eschborn, Idstein, Taunusstein, Langen, Maintal, Dietzenbach, Hattersheim je 20 · Königstein, Bad Camberg, Eltville, Flörsheim, Hochheim, Mörfelden, Schwalbach, Diez je 10.
