@@ -25,3 +25,4 @@ Reparatur (Fransen, Kanten), Seide, Polster, Teppichboden, Siegel (DTV, Qualitä
 - Teppich-Fee: Pos. ~59 (28 Tage), 102 Impressionen, 1 Klick.
 - Lücken der Konkurrenz: kaum transparente Festpreise (Runte ja, andere „auf Anfrage“), wenig Ratgeber-Inhalte. Stärke der Konkurrenz: Adresse in Frankfurt, viele Bewertungen, alte Domains.
 - Häufige Folgesuchen: Frankfurt + Preise / günstig / Abholung / Sachsenhausen / Bornheim / Höchst.
+- ✅ „Teppichreinigung Röver“ (roever-teppichreinigung.de) = Unternehmenskennzeichen der Teppichreinigung Runte GmbH, Bruchköbel (Impressum, geprüft 09.12.2026). NICHT zu verwechseln mit „Röver Textilreinigung/Textilpflege“ (roever-textilpflege.de, roevergmbh.de): Kette chemischer Reinigungen in Frankfurt/Eschborn/Bad Homburg/Darmstadt, viele Filialen mit eigenen Inhabern, nimmt nebenbei auch Teppiche an.
