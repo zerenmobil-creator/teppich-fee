@@ -26,3 +26,6 @@ Reparatur (Fransen, Kanten), Seide, Polster, Teppichboden, Siegel (DTV, Qualitä
 - Lücken der Konkurrenz: kaum transparente Festpreise (Runte ja, andere „auf Anfrage“), wenig Ratgeber-Inhalte. Stärke der Konkurrenz: Adresse in Frankfurt, viele Bewertungen, alte Domains.
 - Häufige Folgesuchen: Frankfurt + Preise / günstig / Abholung / Sachsenhausen / Bornheim / Höchst.
 - ✅ „Teppichreinigung Röver“ (roever-teppichreinigung.de) = Unternehmenskennzeichen der Teppichreinigung Runte GmbH, Bruchköbel (Impressum, geprüft 09.12.2026). NICHT zu verwechseln mit „Röver Textilreinigung/Textilpflege“ (roever-textilpflege.de, roevergmbh.de): Kette chemischer Reinigungen in Frankfurt/Eschborn/Bad Homburg/Darmstadt, viele Filialen mit eigenen Inhabern, nimmt nebenbei auch Teppiche an.
+
+## Google Ads der Mitbewerber (Ads Transparency Center, DE, alle Zeiträume, geprüft 09.12.2026)
+Runte ~200 (CS Teppichreinigung Paul Runte GmbH) · OTA ~200 (über ota-teppichexperten.de; teppichreinigung-frankfurt.de selbst 0) · CleanWhale ~300 (mobile Reinigung, bundesweit) · A&F Orient-Teppichservice 65 · JL-Clean 59 (Detergeo GmbH) · Tonollo 23 · Teppich Rezai 20 · Atelier Reza 5 · Nabi 2 · 0 Anzeigen: Röver (Teppich + Textil), Ege, Teppichreinigung-24, TAZ/Zebari, Medruva. Zahlen = Anzeigen insgesamt, nicht nur aktuell laufende.
