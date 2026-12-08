@@ -12,7 +12,7 @@
 1. Thema aus der Liste in `06_BEREICHE/2_SEO.md`.
 2. Entwurf mit `werkzeuge/rat/milben.py` als Vorlage (Kategorie 43), Teilbild Medien-ID 3634, SEOPress-Metas.
 3. Screenshots, Freigabe „Ja“ von Cem, dann veröffentlichen.
-4. In Übersicht „Wissenswertes“ (Seite 1451) verlinken.
+4. In Übersicht „Wissenswertes“ (Seite 1451, Text-Widget 4db9d0b, Eintrag vor „Kitas“) verlinken.
 5. Social-Beitrag dazu vorschlagen (Bereich 5).
 
 ## Social-Beitrag

@@ -24,8 +24,6 @@
 | 19 | 7 App | Auftrags-App: API-Beschreibung/Quellcode bereitstellen, dann Felder und Richtung klären | wartet auf Quellcode | Cem |
 
 
-| 22 | 5 Social | Beitrag zum Ratgeber „Wollteppich fusselt“ (Post 4087) – Vorschlag an Cem 08.12., Karussell Medien 4076/4077 | wartet auf „Ja“ | Claude |
-| 23 | 2 SEO | Wissenswertes 1451 (Widget 4db9d0b) listet nur 4 Ratgeber + Wollteppich fusselt; Milben, Hundehaare, Rotwein, Kosten fehlen | Vorschlag | Claude |
 
 ## Fragen an Cem
 - Unsichtbare SEO-Technik ohne Einzelfreigabe live stellen (Backup + berichten)?
@@ -37,4 +35,5 @@
 ## Geplant
 | Datum | Kanal | Beitrag | Status |
 |---|---|---|---|
+| 16.12.2026 18:00 | FB + IG | Wollteppich fusselt / Feenschliff (Karussell 4076/4077, Metricool 459946115) | eingeplant |
 | – | FB + IG | noch nichts eingeplant (Stand 07.12.) | – |
