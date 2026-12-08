@@ -6,7 +6,8 @@ Buchungen, Anrufe und WhatsApp-Anfragen zu vertretbaren Kosten.
 ## Stand (07.12.2026) ✅
 - Alles Suchkampagnen. Aktiv: **Conv-Max-30€** (Conversions maximieren, 35 €/Tag), **Konkurrenz** (manueller CPC, 10 €/Tag). Pausiert: Türkisch, Leads-Search-5.
 - Conversion-Tracking über Google-Ads-Tag: Kauf auf Webseite, Anruf, WhatsApp (alle primär).
-- **Lernphase bis ca. 28.12.2026:** keine Änderung an Geboten oder Budget.
+- **Lernphase bis ca. 28.12.2026 (nur Conv-Max):** keine Änderung an Geboten oder Budget. Konkurrenz (manueller CPC) hat keine Lernphase.
+- Konkurrenz-Kampagne: neue Namen nur als Wortgruppe mit „teppichreinigung“, jeden neuen Namen zusätzlich in Conv-Max ausschließen. Vorschlag 08.12.: Gebote 0,80 → ~1,20 € (Runte, Röver, Ersu), neue Mitbewerber siehe `01_KNOWLEDGE/WETTBEWERB.md`.
 - Assets-Entwurf (Sitelinks, Callouts) liegt in den Projektdateien `google-ads/assets-entwurf.md`.
 
 ## Regeln
