@@ -21,6 +21,7 @@
 | 16 | 4 Ads | Assets-Entwurf (Sitelinks, Callouts) umsetzen | Entwurf liegt vor | Cem |
 | 17 | 5 Social | Beiträge für Urinflecken, Kosten, Teppichart-Seiten vorschlagen | offen | Claude |
 | 18 | 6 Auftragsliste | läuft | – | – |
+| 21 | 1 Webdesign | Zielseite „Preisvergleich“ für Mitbewerber-Suchen (ohne Namen); Entwurf in Projektdateien `webdesign/entwurf-preisvergleich/`; danach Konkurrenz-Anzeigen darauf zeigen lassen | wartet auf Freigabe | Cem |
 | 19 | 7 App | Auftrags-App: API-Beschreibung/Quellcode bereitstellen, dann Felder und Richtung klären | wartet auf Quellcode | Cem |
 
 ## Fragen an Cem
