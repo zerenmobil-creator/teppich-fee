@@ -4,6 +4,7 @@ IDs sind keine Zugangsdaten.
 ## Teppich-Fee
 - **Art:** Teppichreinigung mit Abholservice für Privatkunden ✅
 - **NAP (überall identisch verwenden):** Teppich-Fee Teppichreinigung · Großer Haingraben 9, 65779 Kelkheim (Taunus) · 0172 517 22 53 (auch WhatsApp) · info@teppich-fee.de ✅ (Quelle: teppich-fee.de, Cem)
+- **Öffnungszeiten:** Mo–Fr 9–17 Uhr, Sa/So geschlossen ✅ (Cem, 08.12.2026; so auch bei Apple Business Connect)
 - **Website:** https://teppich-fee.de (WordPress, Elementor Pro, WooCommerce) ✅
 - **Buchung:** https://teppich-fee.de/teppichreinigung-buchen/ ✅
 - **Facebook + Instagram:** über Metricool-Marke „Teppich Fee“ (ID 8251057) ✅

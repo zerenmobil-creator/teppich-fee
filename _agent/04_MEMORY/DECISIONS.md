@@ -9,3 +9,4 @@
 | 08.12.2026 | GA4-Ereignisse (Buchung, whatsapp_click, anruf_click) NICHT in Google Ads importieren (Doppelzählung) | Cem/Claude |
 | 08.12.2026 | Agent darf auf `main` pushen (nur Fast-Forward, kein Force-Push) | Cem |
 | 08.12.2026 | Wissensbasis nach Agent-Anleitung in `_agent/` aufgebaut, mit den 7 Bereichen als `06_BEREICHE/` | Cem |
+| 08.12.2026 | Öffnungszeiten Mo–Fr 9–17 Uhr gelten für Apple, Google-Profil und Webseite | Cem |
