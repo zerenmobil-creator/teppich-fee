@@ -9,6 +9,7 @@ Pfade sind relativ zu `_agent/`. Medienpfade sind relativ zur Repo-Wurzel.
 | INDEX.md | diese Übersicht | immer |
 | 01_KNOWLEDGE/COMPANY.md | Firma, Abgrenzung zu anderen Geschäften | Fragen zur Zuständigkeit |
 | 01_KNOWLEDGE/BRANDS.md | Marke, Kanäle, IDs, Preise, Leistungen, NAP | jede Inhaltsarbeit |
+| 01_KNOWLEDGE/WETTBEWERB.md | Mitbewerber, Preise, Unterschiede | Ads, Positionierung, Preise |
 | 01_KNOWLEDGE/CONTACTS.md | Ansprechpartner | Rückfragen, Freigaben |
 | 02_STANDARDS/DESIGN.md | Farben, Schriften, Bildregeln | Grafik, Webdesign, Social |
 | 02_STANDARDS/EDITORIAL.md | Ton, Begriffe, Social-Texte | Texte, Planung |
@@ -34,7 +35,7 @@ Pfade sind relativ zu `_agent/`. Medienpfade sind relativ zur Repo-Wurzel.
 - **Webseite ändern (Bereich 1):** 1_WEBDESIGN, BRANDS, DESIGN, WORKFLOWS, APPROVALS, TOOLS
 - **SEO, Ratgeber, Ortsseiten (Bereich 2):** 2_SEO, BRANDS, EDITORIAL, WORKFLOWS, TOOLS
 - **Unternehmensprofile (Bereich 3):** 3_UNTERNEHMENSPROFILE, BRANDS, APPROVALS
-- **Google Ads (Bereich 4):** 4_GOOGLE_ADS, BRANDS, DECISIONS, APPROVALS
+- **Google Ads (Bereich 4):** 4_GOOGLE_ADS, BRANDS, WETTBEWERB, DECISIONS, APPROVALS
 - **Social-Beitrag (Bereich 5):** 5_SOCIAL_MEDIA, BRANDS, DESIGN, EDITORIAL, ASSETS_INDEX
 - **Auftrag eintragen (Bereich 6):** nur 6_AUFTRAGSLISTE
 - **Auftrags-App (Bereich 7):** 7_AUFTRAGS_APP, COMPANY, TOOLS
