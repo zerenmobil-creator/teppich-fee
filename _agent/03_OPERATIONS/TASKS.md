@@ -21,10 +21,10 @@
 | 16 | 4 Ads | Assets-Entwurf (Sitelinks, Callouts) umsetzen | Entwurf liegt vor | Cem |
 | 17 | 5 Social | Beiträge für Urinflecken, Kosten, Teppichart-Seiten vorschlagen | offen | Claude |
 | 18 | 6 Auftragsliste | läuft | – | – |
-| 21 | 1 Webdesign | Zielseite „Preisvergleich“ für Mitbewerber-Suchen (ohne Namen); Entwurf in Projektdateien `webdesign/entwurf-preisvergleich/`; danach Konkurrenz-Anzeigen darauf zeigen lassen | wartet auf Freigabe | Cem |
+| 21 | 1 Webdesign | Feenschliff im Buchungs-Plugin eingebaut, nur für Admins sichtbar (Test ok: Handwäsche 6 m² + Feenschliff = 138 €). Live schalten = Option `tf_feenschliff_live` auf '1'. Offen: Cems „Ja“, Foto-Bestätigung 59746/59744, Vorher-Nachher-Bild in Infotext/Handwäsche-Seite | wartet auf Cem | Claude |
 | 19 | 7 App | Auftrags-App: API-Beschreibung/Quellcode bereitstellen, dann Felder und Richtung klären | wartet auf Quellcode | Cem |
 
-| 21 | 1 Webdesign | Paket „Feenschliff“ (+7 €/m²) ins Buchungs-Plugin „Teppichfee Bestellformular“ (Pakete fest im Code: functions.php tf_packages, class-tf-form.php pkgRates, class-tf-settings.php, templates/form.php Icons) + Vorher-Nachher-Bild | wartet auf Plugin-Freigabe + Foto-Bestätigung | Claude |
+| 21 | 1 Webdesign | Feenschliff im Buchungs-Plugin eingebaut, nur für Admins sichtbar (Test ok: Handwäsche 6 m² + Feenschliff = 138 €). Live schalten = Option `tf_feenschliff_live` auf '1'. Offen: Cems „Ja“, Foto-Bestätigung 59746/59744, Vorher-Nachher-Bild in Infotext/Handwäsche-Seite | wartet auf Cem | Claude |
 
 ## Fragen an Cem
 - Unsichtbare SEO-Technik ohne Einzelfreigabe live stellen (Backup + berichten)?

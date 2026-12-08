@@ -15,3 +15,4 @@
 | 08.12.2026 | ZIELE, AUTOMATIONS | Laufender Wochenbericht (Claude Doc) angelegt, Woche bis 06.12. ausgewertet |
 | 08.12.2026 | ZIELE | Top-30-Keywords-Tabelle im Wochenbericht |
 | 08.12.2026 | DECISIONS, TASKS | Feenschliff 7 €/m² entschieden, Umsetzung geplant |
+| 08.12.2026 | TASKS, 1_WEBDESIGN | Feenschliff im Plugin (Admin-Vorschau) |

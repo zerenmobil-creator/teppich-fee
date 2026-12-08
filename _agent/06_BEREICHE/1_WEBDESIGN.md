@@ -13,6 +13,7 @@ Saubere, einheitliche Webseite, die auf dem Handy zur Buchung, zum Anruf oder zu
 
 - Schema 1246: openingHoursSpecification Mo–Fr 9–17 Uhr (08.12.; vorher fälschlich Mo–Fr 8–18 + Sa 9–14). Backup: Entwurf 4065.
 - Öffnungszeiten sichtbar (08.12., Freigabe Cem): Kontakt 3578 Widget 4cddc34 „Rufen Sie uns an: Montag bis Freitag, 9–17 Uhr.“; Footer 84 Zeile `.tfv-oz` in tfv0001; Footer 560 neues HTML-Widget tfoz560. Backups: Entwürfe 4066 (84), 4067 (560), 4068 (3578).
+- Buchungs-Plugin „Teppichfee Bestellformular“ 1.0.8 um Paket `shave` „Feenschliff“ (+7 €/m², Einstellungen-Seite) erweitert (08.12.): functions.php (tf_packages, Defaults, tf_feenschliff_live), class-tf-settings.php, class-tf-form.php, templates/form.php. Backups als Entwürfe (Elementor-Code) 4072–4075. Achtung: Plugin-Update würde das überschreiben.
 
 ## Regeln
 - Ablauf: `02_STANDARDS/WORKFLOWS.md` → „Webseite ändern“. Freigaben: `APPROVALS.md`.
