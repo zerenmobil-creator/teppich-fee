@@ -3,7 +3,6 @@
 ## Offen
 | Nr. | Bereich | Aufgabe | Status | Wer |
 |---|---|---|---|---|
-| 1 | Agent | Repo auf privat stellen (enthält Konto-IDs und Geschäftsdetails) | offen | Cem |
 | 2 | Agent | (Alternative läuft: Claude in Chrome, Cem im WP-Admin eingeloggt) Cloud-Umgebung „Teppich-Fee“ nur mit teppich-fee.de + WP-Anwendungspasswort anlegen | offen | Cem |
 | 3 | Agent | Startprompt (Zugangsprüfung) ausführen, Ergebnis in TOOLS.md | offen | Claude |
 | 4 | Agent | Skill `.claude/skills/teppichfee` auf Verweise nach `_agent/` verschlanken (doppelte Regeln) | offen, nach Freigabe | Claude |
@@ -21,13 +20,12 @@
 | 16 | 4 Ads | Assets-Entwurf (Sitelinks, Callouts) umsetzen | Entwurf liegt vor | Cem |
 | 17 | 5 Social | Beiträge für Urinflecken, Kosten, Teppichart-Seiten vorschlagen | offen | Claude |
 | 18 | 6 Auftragsliste | läuft | – | – |
-| 19 | 7 App | Auftrags-App: Zugriffsweg (API oder DB), Felder und Richtung klären | offen | Cem/Claude |
+| 19 | 7 App | Auftrags-App: API-Beschreibung/Quellcode bereitstellen, dann Felder und Richtung klären | wartet auf Quellcode | Cem |
 
 ## Fragen an Cem
-- Repo privat stellen? (siehe Nr. 1)
 - Unsichtbare SEO-Technik ohne Einzelfreigabe live stellen (Backup + berichten)?
 - Kommen Kunden vor Ort oder nur Abholservice (Servicegebiet im Google-Profil)?
-- Auftrags-App: Hat sie eine API oder nur die Datenbank? Was soll übergeben werden (online, manuell, beides)?
+- Auftrags-App: Quellcode bzw. API-Beschreibung bereitstellen; was soll übergeben werden (online, manuell, beides)?
 - Werbebudget und Zeitrahmen?
 - Hashtags für Social Media?
 
