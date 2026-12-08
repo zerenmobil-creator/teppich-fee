@@ -12,3 +12,4 @@
 | 08.12.2026 | DECISIONS | Gebote Konkurrenz-Kampagne 1,20 € |
 | 08.12.2026 | TASKS, DECISIONS | Zielseite Preisvergleich (Entwurf) |
 | 08.12.2026 | ZIELE (neu), INDEX, AUTOMATIONS, DECISIONS | Wochenziel festgelegt, Abgleich im SEO-Wochenbericht |
+| 08.12.2026 | ZIELE, AUTOMATIONS | Laufender Wochenbericht (Claude Doc) angelegt, Woche bis 06.12. ausgewertet |

@@ -15,8 +15,12 @@
 
 Je Zahl: diese Woche · Vorwoche · Pfeil ▲/▼. Woche = Mo–So.
 
-## Wo der Abgleich steht
-Im SEO-Wochenbericht (`03_OPERATIONS/AUTOMATIONS.md`, Skill „teppichfee-seo“) als erster Block „Wochenziel“.
+## Wo der Abgleich steht ✅ (Cem, 08.12.2026)
+Laufender Bericht als Claude Doc „Teppich-Fee Wochenbericht“: https://claude.ai/artifact/2D2P8YFVc9whFsxKAeMtNH
+- Woche = Mo–So, Berichtsdatum = Sonntag. Neueste Woche oben.
+- Die laufende Woche steht immer schon drin („läuft“, mit Maßnahmen der Woche); am Sonntag Zahlen eintragen, Woche abschließen, neue laufende Woche oben anlegen.
+- Erste abgeschlossene Woche: bis 06.12.2026 (Ziel erreicht). Startwerte: 8 Klicks, 454 Impressionen, 9 Nicht-Marken-Keywords auf Seite 1.
+- Der SEO-Wochenbericht (Skill „teppichfee-seo“) trägt seine Zahlen dort ein.
 
 ## Weitere Ziele ⚠️ offen
 - Aufträge pro Monat und Umsatz pro Monat: Zahlen von Cem fehlen.

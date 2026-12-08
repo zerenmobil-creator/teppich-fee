@@ -4,7 +4,7 @@
 | Lauf | Wann | Kennung | Hinweis |
 |---|---|---|---|
 | Täglicher Ratgeber-Entwurf | Mo–Fr 9:47 | trig_01T4NpvrYJwuisveJo68B7G8 | veröffentlichen erst nach „Ja“ |
-| SEO-Wochenbericht | sonntags | im anderen Chat / Skill „teppichfee-seo“ | ⚠️ Ort des Laufs prüfen; erster Block „Wochenziel“ nach `01_KNOWLEDGE/ZIELE.md` |
+| SEO-Wochenbericht | sonntags | im anderen Chat / Skill „teppichfee-seo“ | ⚠️ Ort des Laufs prüfen; Ergebnis in den laufenden Wochenbericht (Link in `01_KNOWLEDGE/ZIELE.md`) |
 
 ## Feste Termine
 | Datum | Bereich | Was |
