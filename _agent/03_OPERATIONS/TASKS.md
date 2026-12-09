@@ -1,4 +1,4 @@
-# TASKS – offen und geplant (Stand 08.12.2026)
+# TASKS – offen und geplant (Stand 09.12.2026)
 
 ## Offen
 | Nr. | Bereich | Aufgabe | Status | Wer |
@@ -22,6 +22,9 @@
 | 17 | 5 Social | Beiträge für Urinflecken, Kosten, Teppichart-Seiten vorschlagen | offen | Claude |
 | 18 | 6 Auftragsliste | läuft | – | – |
 | 19 | 7 App | Auftrags-App: API-Beschreibung/Quellcode bereitstellen, dann Felder und Richtung klären | wartet auf Quellcode | Cem |
+| 20 | Agent | Businessplan Arbeitsamt (https://claude.ai/artifact/SxCpe8hSoZgWENJHhHmazi): Gründungszuschuss-Antrag VOR dem 01.01.2027 stellen; vorher mit Vermittlungsfachkraft klären | offen, Frist 31.12.2026 | Cem |
+| 21 | Agent | Nebeneinnahmen seit August 2026 der Agentur für Arbeit melden (falls noch nicht geschehen, falls ALG-Bezug) | offen, vor Antrag | Cem |
+| 22 | Agent | Businessplan ergänzen: Lebenshaltung, Kosten, Kapitalbedarf, Lebenslauf, Zeitraum Initium; danach 36-Monats-Plan (Umsatz, Rentabilität, Liquidität) | wartet auf Zahlen von Cem | Cem → Claude |
 
 
 

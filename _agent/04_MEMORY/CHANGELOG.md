@@ -23,3 +23,4 @@
 | 08.12.2026 | TASKS | Ratgeber-Entwurf Wollteppich fusselt |
 | 08.12.2026 | TASKS, 2_SEO | Ratgeber 4087 veröffentlicht, in 1451 verlinkt (Backup 4089 o. ä.) |
 | 08.12.2026 | TASKS, WORKFLOWS, 5_SOCIAL_MEDIA | Social-Beitrag 16.12. eingeplant; 4 Ratgeber in 1451 nachgetragen (Backup 4090) |
+| 09.12.2026 | TASKS | Aufgaben 20–22 Businessplan Arbeitsamt (Antrag vor 01.01.2027, Nebeneinnahmen melden, Zahlen ergänzen) |
