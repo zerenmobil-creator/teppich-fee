@@ -33,3 +33,9 @@ Frankfurt 880 / 4,49 € · Darmstadt 590 / 2,78 € · Wiesbaden 480 / 2,89 €
 - Nachbarorte-Block „Auch in der Nachbarschaft für Sie da“ jetzt auch auf den Hauptseiten Frankfurt, Darmstadt, Wiesbaden, Kelkheim, Hofheim, Bad Homburg, Bad Soden, Eschborn, Königstein (hatten vorher keine Städte-Links). Ergänzt: Langen (+Darmstadt, +Egelsbach), Dreieich (+Frankfurt), Mörfelden-Walldorf (+Weiterstadt), Kronberg (+Oberursel, +Kelkheim), Darmstadt/Weiterstadt (+Erzhausen). Backups: private Seiten 4091, 4096.
 - Neue Seiten: /teppichreinigung-egelsbach/ (4092, PLZ 63329) und /teppichreinigung-erzhausen/ (4094, PLZ 64390), Vorlage Langen, beide Mindestbestellwert 80 € (minOrderZones im Buchungs-Plugin). Indexierung in GSC noch beantragen.
 - Cem 09.12.: Darmstadt inkl. Wixhausen + Eberstadt wird angefahren; in Kronberg ist Teppich-Fee fast jeden Tag (steht so auf der Seite, Text + FAQ). Offen: Fotos/Aufträge für Bausteine D1, K1, K2; D2 (Di–Fr A5-Tour) wartet auf Cems Ja. Bausteine: /mnt/project-files/seo/textbausteine_darmstadt_kronberg.md
+
+## Formular-Tracking 10.12.2026 ✅
+- Buchungsformular (#tf-form) und Preisrechner (#preisrechner) haben kein `<form>`-Tag → GA4-Formularmessung greift nicht.
+- Elementor „Individueller Code“ **Formular-Tracking** (Post 4100, Globale Seite, Body-Ende), Kopie in `/mnt/project-files/seo/formular-tracking-snippet.html`. Ereignisse: `buchung_start`, `buchung_schritt` (Parameter schritt), `buchung_absenden`, `preisrechner_genutzt`, `preisrechner_zur_buchung`. Keine Eingabedaten.
+- ⚠️ Ankunft in GA4 prüfen, dann ggf. als Schlüsselereignis markieren (nicht in Ads importieren).
+- GA4 zählt nur Besucher mit Statistik-Einwilligung (Complianz).
