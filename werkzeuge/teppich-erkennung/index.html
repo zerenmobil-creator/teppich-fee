@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teppich erkennen</title>
+<meta name="claude:search" content="Prototyp eines Foto-Tools für eine Teppichreinigung: Man lädt ein Foto der Vorderseite und optional der Rückseite eines Teppichs hoch und erhält eine Einschätzung, um welche Art Teppich es sich handelt und welche Reinigung passt. Schlichte Seite in Dunkelblau und Gelb mit Upload-Feldern und einer Ergebniskarte.">
+<style>
+/*
+VOICE: ruhig, hilfsbereit, wie eine Beratung an der Theke
+IDEA: ein Reinigungs-Etikett, das an den Teppich gehängt wird
+PICTURE: die beiden Foto-Felder und die Ergebniskarte selbst
+COLOUR and TYPE: Navy #10214E, Gelb #F3B740, Creme; Serif-Überschrift, Sans-Text
+LAYOUT: eine Spalte, Fotos oben, Ergebnis darunter
+*/
+:root{color-scheme:light dark;--bg:light-dark(#F7F3EA,#0b1633);--card:light-dark(#fff,#13234d);--ink:light-dark(#10214E,#f3f0e8);--muted:light-dark(#5A6478,#b5bccb);--line:light-dark(#E3E6EE,#26386a);--y:#F3B740;--yl:light-dark(#FFF3D6,#3a3216);--navy:#10214E;--ok:light-dark(#1f6b3a,#7fd39a);--no:light-dark(#a33a2a,#ff9b8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.08;text-wrap:balance;text-align:center;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}
+h2{font-size:24px}
+.wrap{max-width:640px;margin:0 auto;padding:28px 16px 48px}
+.lead{text-align:center;color:var(--muted);margin:12px auto 24px;max-width:34em}
+.proto{display:block;text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.slot{position:relative;aspect-ratio:4/5;border:2px dashed var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;cursor:pointer;overflow:hidden}
+.slot:focus-within{outline:3px solid var(--y);outline-offset:2px}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot b{font-size:16px}.slot small{font-size:13px;color:var(--muted)}
+.slot .ic{width:44px;height:44px;border-radius:50%;background:var(--yl);display:grid;place-items:center}
+.slot.has{border-style:solid;border-color:var(--y)}
+.x{position:absolute;top:6px;right:6px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(16,33,78,.8);color:#fff;font-size:20px;cursor:pointer;display:none}
+.slot.has .x{display:block}
+.tip{font-size:14px;color:var(--muted);margin:12px 2px 18px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--y);color:var(--navy);font:700 17px/1 system-ui,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.status{text-align:center;color:var(--muted);min-height:24px;margin:12px 0}
+.tag{position:relative;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 20px 20px;box-shadow:0 10px 30px rgba(16,33,78,.08)}
+.tag::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.verdict{display:inline-block;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;background:var(--yl)}
+.verdict.no{color:var(--no)}.verdict.ok{color:var(--ok)}
+.head{text-align:center}
+.head h2{margin:10px 0 6px}
+.conf{font-size:14px;color:var(--muted)}
+dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px 14px;margin:20px 0 0;border-top:1px solid var(--line);padding-top:16px}
+dt{color:var(--muted);font-size:14px}dd{margin:0;font-weight:600}
+.price{font-size:22px;white-space:nowrap}
+.why{margin:16px 0 0;font-size:15px}
+.extra{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--yl);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cta a{flex:1 1 180px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:700;text-decoration:none;text-align:center;padding:0 12px}
+.cta .p{background:var(--navy);color:#fff}
+.cta .s{border:2px solid var(--line);color:var(--ink)}
+.fine{font-size:13px;color:var(--muted);margin:16px 0 0;text-align:center}
+.hidden{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cta .p{background:var(--y);color:var(--navy)}}
+:root[data-theme=dark] .cta .p{background:var(--y);color:var(--navy)}
+@media(prefers-reduced-motion:no-preference){.tag{animation:drop .35s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-8px) rotate(-1deg)}}}
+@media(max-width:420px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="proto">Prototyp zum Testen · noch nicht auf teppich-fee.de</span>
+  <h1>Welcher Teppich ist das?</h1>
+  <p class="lead">Fotografieren Sie Ihren Teppich. Wir sagen Ihnen sofort, um welche Art es sich wahrscheinlich handelt und wie wir ihn reinigen.</p>
+
+  <div class="slots">
+    <label class="slot" id="s0">
+      <input type="file" accept="image/*" capture="environment" data-i="0" aria-label="Foto der Vorderseite">
+      <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10214E" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      <b>Vorderseite</b><small>ganzer Teppich, von oben</small>
+      <button class="x" type="button" data-i="0" aria-label="Foto entfernen">×</button>
+    </label>
+    <label class="slot" id="s1">
+      <input type="file" accept="image/*" capture="environment" data-i="1" aria-label="Foto der Rückseite">
+      <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10214E" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      <b>Rückseite</b><small>eine Ecke umklappen (freiwillig, aber genauer)</small>
+      <button class="x" type="button" data-i="1" aria-label="Foto entfernen">×</button>
+    </label>
+  </div>
+  <p class="tip">Tipp: Bei Tageslicht fotografieren, ohne Personen im Bild. Die Rückseite zeigt, ob der Teppich von Hand geknüpft ist.</p>
+
+  <button class="btn" id="go" disabled>Teppich prüfen</button>
+  <p class="status" id="st" role="status"></p>
+
+  <section class="tag hidden" id="res" aria-live="polite">
+    <div class="head">
+      <span class="verdict" id="rv"></span>
+      <h2 id="rt"></h2>
+      <div class="conf" id="rc"></div>
+    </div>
+    <dl>
+      <dt>Herstellung</dt><dd id="rh"></dd>
+      <dt>Material</dt><dd id="rm"></dd>
+      <dt>Reinigung</dt><dd id="rr"></dd>
+      <dt>Preis</dt><dd class="price" id="rp"></dd>
+    </dl>
+    <p class="why" id="rw"></p>
+    <p class="extra hidden" id="rx"></p>
+    <div class="cta">
+      <a class="p" id="book" href="https://teppich-fee.de/teppichreinigung-buchen/" target="_blank" rel="noopener">Jetzt Abholung buchen</a>
+      <a class="s" href="https://wa.me/491725172253" target="_blank" rel="noopener">Foto per WhatsApp senden</a>
+    </div>
+    <p class="fine">Unverbindliche Einschätzung anhand des Fotos. Wir prüfen jeden Teppich bei der Abholung und besprechen die Kosten vorher mit Ihnen. WhatsApp: 0172 517 22 53</p>
+  </section>
+</main>
+
+<script>
+{
+const imgs=[null,null];
+const $=id=>document.getElementById(id);
+const go=$('go'),st=$('st'),res=$('res');
+let sample=null,busy=false;
+
+const RULES=`Du bist Teppich-Experte der Teppichreinigung "Teppich-Fee" in Kelkheim (Taunus). Ein Kunde schickt Fotos seines Teppichs (Bild 1 = Vorderseite, Bild 2 = Rückseite, falls vorhanden).
+Schätze ein, was für ein Teppich es ist und welche Reinigung passt. Antworte NUR mit JSON, ohne weiteren Text.
+
+Leistungen und Regeln (nichts anderes anbieten, keine anderen Preise nennen):
+- "waschstrasse": maschinell gefertigte Teppiche (z. B. Kunstfaser, maschinell gewebte Wollteppiche, Shaggy, Kinderteppiche). Vollautomatische Waschstraße, 8 €/m².
+- "handwaesche": handgeknüpfte oder handgewebte Teppiche (Orient/Perser, Berber, Nepal, Gabbeh, Kelim). Handwäsche, 16 €/m².
+- "nicht_angenommen": Seide, antike Teppiche, Jute, Kokos, Sisal, Flokati, verlegter Teppichboden. Diese reinigt Teppich-Fee nicht.
+- "unklar": kein Teppich erkennbar, Foto zu dunkel, unscharf oder zu nah.
+Merkmale: Handgeknüpft = Knoten auf der Rückseite einzeln sichtbar, Muster dort genauso scharf wie vorne, leicht unregelmäßig, Fransen sind Teil der Kettfäden. Maschinell = Rückseite gitterartig/gleichmäßig, oft Jute- oder Latexrücken, Fransen angenäht, sehr exakte Muster. Ohne Rückseite bist du unsicherer; sag das.
+Feenschliff (+5 €/m²): nur empfehlen, wenn abstehende Fasern oder Flusen sichtbar sind (häufig bei Wolle). Sonst false.
+Erfinde nichts. Versprich nie, dass der Teppich "wie neu" wird. Sprich den Kunden mit "Sie" an. Kurze, verständliche Sätze.
+
+JSON-Format:
+{"kategorie":"waschstrasse|handwaesche|nicht_angenommen|unklar",
+ "teppichart":"kurze Bezeichnung, z. B. Maschinell gewebter Orient-Stil-Teppich",
+ "herstellung":"maschinell|handgeknüpft|handgewebt|unklar",
+ "material":"vermutetes Material, z. B. Wolle, Kunstfaser (Polypropylen), Seide, unklar",
+ "sicherheit":"hoch|mittel|niedrig",
+ "begruendung":"1-3 Sätze: woran man es erkennt",
+ "feenschliff":true|false,
+ "hinweis":"optional: Flecken, Schäden, Tipp für ein besseres Foto; sonst leer"}`;
+
+const LABEL={
+  waschstrasse:{v:'Reinigen wir gern',c:'ok',r:'Vollautomatische Waschstraße',p:'8 €/m²'},
+  handwaesche:{v:'Reinigen wir gern',c:'ok',r:'Handwäsche',p:'16 €/m²'},
+  nicht_angenommen:{v:'Leider nicht möglich',c:'no',r:'Diesen Teppich reinigen wir nicht',p:'–'},
+  unklar:{v:'Nicht eindeutig',c:'',r:'Bitte neues Foto oder per WhatsApp',p:'–'}
+};
+const CONF={hoch:'Einschätzung: ziemlich sicher',mittel:'Einschätzung: wahrscheinlich',niedrig:'Einschätzung: unsicher'};
+
+function refresh(){go.disabled=busy||!imgs[0];}
+
+async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const im=new Image();im.src=url;await im.decode();
+    const m=1400,k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight));
+    const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+  }finally{URL.revokeObjectURL(url);}
+}
+
+document.querySelectorAll('.slot input').forEach(inp=>{
+  inp.addEventListener('change',async()=>{
+    const i=+inp.dataset.i,f=inp.files&&inp.files[0];if(!f)return;
+    const slot=$('s'+i);
+    try{
+      const b=await shrink(f);imgs[i]=b;
+      let pic=slot.querySelector('img');if(!pic){pic=document.createElement('img');pic.alt='';slot.insertBefore(pic,slot.firstChild.nextSibling);}
+      pic.src=URL.createObjectURL(b);slot.classList.add('has');
+    }catch(e){st.textContent='Dieses Bild konnte nicht geladen werden. Bitte ein JPG- oder PNG-Foto wählen.';}
+    inp.value='';refresh();
+  });
+});
+document.querySelectorAll('.x').forEach(x=>x.addEventListener('click',e=>{
+  e.preventDefault();e.stopPropagation();
+  const i=+x.dataset.i,slot=$('s'+i),pic=slot.querySelector('img');
+  if(pic)pic.remove();imgs[i]=null;slot.classList.remove('has');refresh();
+}));
+
+function show(d){
+  const L=LABEL[d.kategorie]||LABEL.unklar;
+  const rv=$('rv');rv.textContent=L.v;rv.className='verdict '+L.c;
+  $('rt').textContent=String(d.teppichart||'Teppich');
+  $('rc').textContent=CONF[d.sicherheit]||'';
+  $('rh').textContent=String(d.herstellung||'unklar');
+  $('rm').textContent=String(d.material||'unklar');
+  $('rr').textContent=L.r;
+  $('rp').textContent=L.p;
+  $('rw').textContent=String(d.begruendung||'');
+  const parts=[];
+  if(d.feenschliff&&(d.kategorie==='waschstrasse'||d.kategorie==='handwaesche'))parts.push('Wir sehen abstehende Fasern. Dafür gibt es unseren Feenschliff: Wir scheren Flusen und Fasern ab (+5 €/m²).');
+  if(d.hinweis)parts.push(String(d.hinweis));
+  const rx=$('rx');rx.textContent=parts.join(' ');rx.classList.toggle('hidden',!parts.length);
+  $('book').classList.toggle('hidden',!(d.kategorie==='waschstrasse'||d.kategorie==='handwaesche'));
+  res.classList.remove('hidden');res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+go.addEventListener('click',async()=>{
+  if(!sample){st.textContent='Die Erkennung ist in dieser Ansicht nicht verfügbar.';return;}
+  busy=true;refresh();res.classList.add('hidden');st.textContent='Teppich wird geprüft …';
+  try{
+    const list=imgs.filter(Boolean);
+    const d=await sample.json(RULES+'\n\nAnzahl Fotos: '+list.length+(list.length<2?' (keine Rückseite).':'.'),{images:list,modelTier:'default'});
+    st.textContent='';show(d||{});
+  }catch(e){
+    st.textContent=e&&e.code==='rate_limited'?'Gerade zu viele Anfragen. Bitte in einer Minute erneut versuchen.':e&&e.code==='not_granted'?'Die Erkennung wurde nicht freigegeben.':'Das hat nicht geklappt. Bitte noch einmal versuchen.';
+  }finally{busy=false;refresh();}
+});
+
+claude.use('sample').then(async s=>{
+  if(!s){st.textContent='Die Erkennung ist in dieser Ansicht nicht verfügbar.';return;}
+  try{const l=await s.limits();if(!l.images){st.textContent='Bilderkennung ist in dieser Ansicht nicht verfügbar.';return;}}catch(e){}
+  sample=s;
+});
+}
+</script>
+</body>
+</html>
