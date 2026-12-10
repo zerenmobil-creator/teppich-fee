@@ -22,7 +22,8 @@ IDs sind keine Zugangsdaten.
 
 ## Was gereinigt wird ✅
 - Ja: Perser/Orient, Wolle, Berber, Nepal, Shaggy, Kinderteppiche.
-- Nein: Seide, antike Teppiche, Jute/Kokos/Sisal, Flokati, Teppichboden.
+- Ja per Handwäsche mit Farbtest (Cem 10.12.): handgetuftet (Hinweis: Latexrücken alter Stücke kann spröde sein), Kelim, Dhurrie, Flachgewebe, Vintage, Viskose.
+- Nein: Seide, antike Teppiche, Jute/Kokos/Sisal/Seegras, Flokati, Fell, Baumwolle, Patchwork, Teppichboden.
 - Beschädigte Teppiche nur „auf eigene Gefahr“.
 - Nie „wie neu“ versprechen.
 
