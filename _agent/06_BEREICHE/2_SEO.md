@@ -48,4 +48,4 @@ Frankfurt 880 / 4,49 € · Darmstadt 590 / 2,78 € · Wiesbaden 480 / 2,89 €
 - Taunusstein 3659: „Teppich Fee“ → „Teppich-Fee“, gleicher Teppicharten-Block. Backup 4122.
 - Nachbarort-Links: Kronberg ← Kelkheim, Schwalbach; Taunusstein ← Niedernhausen, Eppstein. Backup 4125.
 - /preise/ 327: Link auf Kosten-Ratgeber (/2026/12/02/was-kostet-teppichreinigung/) unter der Preistabelle. Backup 4126.
-- ⚠️ Keine eigene Abholservice-Seite: Suchen mit „abhol“ landen auf Frankfurt, Startseite, Bad Homburg (10 Impr./3 Mon.). Neue Seite an Cem gefragt.
+- Neue Seite /teppichreinigung-abholservice/ (4127, Cem Ja 11.12.): Ablauf, Preise, 18 Ortslinks, Teppicharten, 6 FAQ + Schema, SEO-Titel „Teppichreinigung mit Abholservice | Teppich-Fee“. Verlinkt von /preise/ („Abholung und Lieferung“, Backup 4128) und Ablauf-Seite 858 (Schritt 1, Backup 4129). Keine km-Angabe (Darmstadt liegt über 25 km).
