@@ -40,3 +40,12 @@ Frankfurt 880 / 4,49 € · Darmstadt 590 / 2,78 € · Wiesbaden 480 / 2,89 €
 - ⚠️ Ankunft in GA4 prüfen, dann ggf. als Schlüsselereignis markieren (nicht in Ads importieren).
 - GA4 zählt nur Besucher mit Statistik-Einwilligung (Complianz).
 - Indexierung (11.12.): GSC-Bericht Stand 7.12.: 66 indexiert, 31 nicht (21 drop-off noindex, 3 noindex, 3 Weiterleitungen, 2×404, türkische Seite). Bericht hinkt nach: Stichproben (Hanau, Dreieich, Kosten-Ratgeber, Wollteppich-Ratgeber, Shaggy, hali-yikama) sind inzwischen indexiert. Indexierung beantragt: Darmstadt, Maintal, /teppichreinigung-buchen/, Mühlheim. ⚠️ /order_status/bewertungsmail/ ist indexiert, sollte noindex.
+
+## Nachschärfen 11.12.2026 (Cem Ja) ✅
+- Orientteppich 3758: Einstieg „Orientteppich-Reinigung mit Abholservice“, Größen-Tabelle (16 €/m²), „Welche Orientteppiche reinigen wir?“ (Perser, Berber, Nepal, Kelim/Flachgewebe mit Farbtest, maschinell im Orient-Design meist Waschstraße, nicht Seide/antik), „Woran erkennen Sie einen handgeknüpften …“, „In Ihrer Nähe“ (11 Ortslinks), 3 FAQ + Schema. Links aufs Lexikon. Backup 4119.
+- Hochflor/Shaggy 3760: H1 „… : Kosten und Ablauf“, Einstiegssatz „Hochflor-Teppich reinigen lassen – Kosten auf einen Blick“, Lexikon-Link. Slug bleibt. Backup 4120.
+- Kronberg 3612: H1 + SEO-Titel „Kronberg im Taunus“ (häufigste GSC-Suche), erster Satz mit Suchbegriff, Block „Welche Teppiche wir in Kronberg reinigen“ (Links Teppichart-Seiten + Lexikon). Backup 4121.
+- Taunusstein 3659: „Teppich Fee“ → „Teppich-Fee“, gleicher Teppicharten-Block. Backup 4122.
+- Nachbarort-Links: Kronberg ← Kelkheim, Schwalbach; Taunusstein ← Niedernhausen, Eppstein. Backup 4125.
+- /preise/ 327: Link auf Kosten-Ratgeber (/2026/12/02/was-kostet-teppichreinigung/) unter der Preistabelle. Backup 4126.
+- ⚠️ Keine eigene Abholservice-Seite: Suchen mit „abhol“ landen auf Frankfurt, Startseite, Bad Homburg (10 Impr./3 Mon.). Neue Seite an Cem gefragt.

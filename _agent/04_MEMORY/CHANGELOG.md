@@ -34,3 +34,4 @@
 - 11.12.2026: 1_WEBDESIGN Startseite Hero-Text gekürzt.
 - 11.12.2026: 2_SEO Indexierungs-Check.
 - 11.12.2026: 1_WEBDESIGN Kompaktansicht nur Startseite, Buchungsseite wieder voll (Plugin 1.0.12).
+- 11.12.2026: 2_SEO – Nachschärfen Orient, Hochflor, Kronberg, Taunusstein, /preise/ dokumentiert.
