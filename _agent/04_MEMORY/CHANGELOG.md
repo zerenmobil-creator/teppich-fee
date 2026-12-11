@@ -30,3 +30,4 @@
 | 11.12.2026 | TASKS | Aufgabe 23 Teppicherkennung geparkt bis API, Schritte ergänzt |
 - 11.12.2026: 1_WEBDESIGN Kostenrechner kompakt + feste Preisleiste, Formular in Sie-Form.
 - 11.12.2026: 1_WEBDESIGN Startseite mit schlankem Rechner oben, Plugin 1.0.9.
+- 11.12.2026: 1_WEBDESIGN Kostenrechner-Box (Rahmen, Überschrift), Plugin 1.0.11.
