@@ -20,3 +20,4 @@ Keine Zugangsdaten in diese Datei. Stand der Zugänge je Dienst: OK / Blocker / 
 - Header 787: Bewertungs-Badge fest eingetragen. LocalBusiness-Schema: Schnipsel 1246.
 - noindex: Warenkorb, Kasse, Mein Konto, /shop/, Produkte 2834 + 133, Seite 1411, drop-off-locations.
 - Schnipsel 1246 = Elementor-Custom-Code (Typ `elementor_snippet`, Code in Meta `_elementor_code`), enthält GTM + LocalBusiness-Schema. Backup als Entwurfs-Kopie anlegen (z. B. 4065).
+- Elementor: Neue Elemente per REST (`_elementor_data`) bekommen erst CSS, wenn das Dokument im Elementor-Editor gespeichert wird (Editor öffnen, `editor.isChanged=true`, `$e.run('document/save/update',{force:true})`). Cache leeren unter Werkzeuge reicht nicht.
