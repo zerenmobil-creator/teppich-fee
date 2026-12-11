@@ -27,3 +27,4 @@
 | 10.12.2026 | TASKS, DECISIONS | Aufgabe 23 und Entscheidung Teppicherkennung; Prototyp in werkzeuge/teppich-erkennung/ |
 - 10.12.2026: BRANDS „Was gereinigt wird“ um Cems Antworten zu den 12 Lexikon-Arten ergänzt; Lexikon-Seite 3879 entsprechend geändert (Backup 4103).
 - 11.12.2026: 1_WEBDESIGN Menü Wissenswertes → Footer-Spalte (Menü 44), Hub 1451 ergänzt; TOOLS Elementor-CSS-Hinweis.
+| 11.12.2026 | TASKS | Aufgabe 23 Teppicherkennung geparkt bis API, Schritte ergänzt |

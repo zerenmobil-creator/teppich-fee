@@ -25,7 +25,7 @@
 | 20 | Agent | Businessplan Arbeitsamt (https://claude.ai/artifact/SxCpe8hSoZgWENJHhHmazi): Gründungszuschuss-Antrag VOR dem 01.01.2027 stellen; vorher mit Vermittlungsfachkraft klären | offen, Frist 31.12.2026 | Cem |
 | 21 | Agent | Nebeneinnahmen seit August 2026 der Agentur für Arbeit melden (falls noch nicht geschehen, falls ALG-Bezug) | offen, vor Antrag | Cem |
 | 22 | Agent | Businessplan ergänzen: Lebenshaltung, Kosten, Kapitalbedarf, Lebenslauf, Zeitraum Initium; danach 36-Monats-Plan (Umsatz, Rentabilität, Liquidität) | wartet auf Zahlen von Cem | Cem → Claude |
-| 23 | 1 Webdesign | Teppicherkennung per Foto: Prototyp https://claude.ai/artifact/NHz4LYUtEJuazwBx47GP2M (Code `werkzeuge/teppich-erkennung/index.html`). Cem testet mit echten Fotos; danach Einbau auf teppich-fee.de (Unterseite, z. B. /teppich-erkennen/) mit eigenem Server-Teil für die KI-Anfrage | Prototyp fertig, Test offen | Cem → Claude |
+| 23 | 1 Webdesign | Teppicherkennung per Foto auf teppich-fee.de (Unterseite, z. B. /teppich-erkennen/). Prototyp https://claude.ai/artifact/NHz4LYUtEJuazwBx47GP2M, Code `werkzeuge/teppich-erkennung/index.html`. Schritte: 1) Anthropic-API-Konto mit Guthaben + Monatsgrenze (Cem), 2) Server-Teil auf All-Inkl mit Schlüssel als Secret, Sperre ca. 5 Prüfungen/Besucher/Tag, 3) Datenschutz: Hinweis am Upload, Datenschutzerklärung, AVV Anthropic (USA), Fotos nicht speichern, 4) Preis pro Anfrage und Löschfrist bei Anthropic prüfen. Optional: bei Abholung Fotos + richtige Antwort in der Auftrags-App sammeln | geparkt bis API eingerichtet (Cem, 11.12.) | Cem → Claude |
 
 
 
