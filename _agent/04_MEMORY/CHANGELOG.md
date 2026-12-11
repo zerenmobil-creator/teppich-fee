@@ -35,3 +35,4 @@
 - 11.12.2026: 2_SEO Indexierungs-Check.
 - 11.12.2026: 1_WEBDESIGN Kompaktansicht nur Startseite, Buchungsseite wieder voll (Plugin 1.0.12).
 - 11.12.2026: 2_SEO – Nachschärfen Orient, Hochflor, Kronberg, Taunusstein, /preise/ dokumentiert.
+- 11.12.2026: BRANDS – maschinell gewebte Orient-Design-Teppiche = Waschstraße (Cem).

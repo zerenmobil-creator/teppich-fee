@@ -23,6 +23,7 @@ IDs sind keine Zugangsdaten.
 ## Was gereinigt wird ✅
 - Ja: Perser/Orient, Wolle, Berber, Nepal, Shaggy, Kinderteppiche.
 - Ja per Handwäsche mit Farbtest (Cem 10.12.): handgetuftet (Hinweis: Latexrücken alter Stücke kann spröde sein), Kelim, Dhurrie, Flachgewebe, Vintage, Viskose.
+- Maschinell gewebte Teppiche im Orient-Design (meist Kunstfaser): meist vollautomatische Waschstraße, 8 €/m² ✅ (Cem 11.12.)
 - Nein: Seide, antike Teppiche, Jute/Kokos/Sisal/Seegras, Flokati, Fell, Baumwolle, Patchwork, Teppichboden.
 - Beschädigte Teppiche nur „auf eigene Gefahr“.
 - Nie „wie neu“ versprechen.
