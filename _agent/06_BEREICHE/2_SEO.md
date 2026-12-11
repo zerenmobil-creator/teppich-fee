@@ -36,7 +36,7 @@ Frankfurt 880 / 4,49 € · Darmstadt 590 / 2,78 € · Wiesbaden 480 / 2,89 €
 
 ## Formular-Tracking 10.12.2026 ✅
 - Buchungsformular (#tf-form) und Preisrechner (#preisrechner) haben kein `<form>`-Tag → GA4-Formularmessung greift nicht.
-- Elementor „Individueller Code“ **Formular-Tracking** (Post 4100, Globale Seite, Body-Ende), Kopie in `/mnt/project-files/seo/formular-tracking-snippet.html`. Ereignisse: `buchung_start`, `buchung_schritt` (Parameter schritt), `buchung_absenden`, `preisrechner_genutzt`, `preisrechner_zur_buchung`. Keine Eingabedaten.
+- Elementor „Individueller Code“ **Formular-Tracking** (Post 4100, Globale Seite, Body-Ende), Kopie in `/mnt/project-files/seo/formular-tracking-snippet.html`. Ereignisse: `buchung_start`, `buchung_schritt` (Parameter schritt), `buchung_absenden`, `preisrechner_genutzt`, `preisrechner_zur_buchung`, `startseite_zur_buchung` (11.12., Klick „Weiter zur Buchung“ im Rechner der Startseite; braucht Text „Weiter zur Buchung“ in #tf-form). Keine Eingabedaten.
 - ⚠️ Ankunft in GA4 prüfen, dann ggf. als Schlüsselereignis markieren (nicht in Ads importieren).
 - GA4 zählt nur Besucher mit Statistik-Einwilligung (Complianz).
 - Indexierung (11.12.): GSC-Bericht Stand 7.12.: 66 indexiert, 31 nicht (21 drop-off noindex, 3 noindex, 3 Weiterleitungen, 2×404, türkische Seite). Bericht hinkt nach: Stichproben (Hanau, Dreieich, Kosten-Ratgeber, Wollteppich-Ratgeber, Shaggy, hali-yikama) sind inzwischen indexiert. Indexierung beantragt: Darmstadt, Maintal, /teppichreinigung-buchen/, Mühlheim. ⚠️ /order_status/bewertungsmail/ ist indexiert, sollte noindex.

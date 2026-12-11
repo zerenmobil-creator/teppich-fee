@@ -37,3 +37,4 @@
 - 11.12.2026: 2_SEO – Nachschärfen Orient, Hochflor, Kronberg, Taunusstein, /preise/ dokumentiert.
 - 11.12.2026: BRANDS – maschinell gewebte Orient-Design-Teppiche = Waschstraße (Cem).
 - 11.12.2026: 2_SEO – Abholservice-Seite 4127 dokumentiert.
+- 11.12.2026: 2_SEO – Ereignis startseite_zur_buchung.
