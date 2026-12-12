@@ -1,0 +1,47 @@
+<style id="tf-footer-handy">
+/* Footer nur Handy/Tablet (bis 1024 px, Cems Handy zeigt diese Breite): Rechtliches (mit Kontakt) links, Hauptmenue Mitte, Wissenswertes rechts, zentriert, ohne Kitas. Kontakt-Eintrag im Menue "Rechtliches" = Menuepunkt 4136 (Klasse tf-nur-handy). Cem 11.12.2026 */
+.tf-nur-handy{display:none !important;}
+@media (max-width:1024px){
+.elementor-84 .elementor-element-e791ac8{order:1;}
+.elementor-84 .elementor-element-a3c9c86{order:2;}
+.elementor-84 .elementor-element-8de9e8a{order:3;}
+.elementor-84 .tf-nur-handy{display:list-item !important;}
+.elementor-84 .elementor-element-bf76952 .menu-item-3581,
+.elementor-84 .elementor-element-2fc39bd .menu-item-2736{display:none !important;}
+.elementor-84 .elementor-element-e791ac8,.elementor-84 .elementor-element-a3c9c86,.elementor-84 .elementor-element-8de9e8a{text-align:center;align-items:center;}
+.elementor-84 .elementor-element-e791ac8 *,.elementor-84 .elementor-element-a3c9c86 *,.elementor-84 .elementor-element-8de9e8a *{text-align:center;justify-content:center;}
+.elementor-84 .elementor-element-3833096,.elementor-84 .elementor-element-3833096 *{text-align:center;}
+}
+/* Buchungsseite (Seite 391): Footer nur mit Rechtliches (Cem 11.12.2026), Vorteile/Oeffnungszeiten/Hauptmenue/Wissenswertes/Einsatzgebiete aus */
+body.page-id-391 .elementor-84 .elementor-element-bf0e145,
+body.page-id-391 .elementor-84 .elementor-element-a3c9c86,
+body.page-id-391 .elementor-84 .elementor-element-8de9e8a,
+body.page-id-391 .elementor-84 .elementor-element-3833096{display:none !important;}
+body.page-id-391 .elementor-84 .elementor-element-e791ac8,body.page-id-391 .elementor-84 .elementor-element-e791ac8 *{text-align:center;align-items:center;justify-content:center;}
+body.page-id-391 .elementor-84 .elementor-element-e791ac8{flex:1 1 100%;max-width:100%;}
+body.page-id-391 .elementor-84 .tf-nur-handy{display:list-item !important;}
+/* Kasse (Seite 16) wie Buchungsseite: Footer nur mit Rechtliches (Cem 11.12.2026), Vorteile/Oeffnungszeiten/Hauptmenue/Wissenswertes/Einsatzgebiete aus */
+body.page-id-16 .elementor-84 .elementor-element-bf0e145,
+body.page-id-16 .elementor-84 .elementor-element-a3c9c86,
+body.page-id-16 .elementor-84 .elementor-element-8de9e8a,
+body.page-id-16 .elementor-84 .elementor-element-3833096{display:none !important;}
+body.page-id-16 .elementor-84 .elementor-element-e791ac8,body.page-id-16 .elementor-84 .elementor-element-e791ac8 *{text-align:center;align-items:center;justify-content:center;}
+body.page-id-16 .elementor-84 .elementor-element-e791ac8{flex:1 1 100%;max-width:100%;}
+body.page-id-16 .elementor-84 .tf-nur-handy{display:list-item !important;}
+/* Buchungsseite: WhatsApp-Box unter das Formular, Logo links (Cem 11.12.2026) */
+.tf-form:not(.tf-compact){display:flex;flex-direction:column;}
+.tf-form:not(.tf-compact) > .tf-wa-banner{order:9;margin-top:28px;}
+body.page-id-391 .elementor-545 .elementor-element-59b3182f{align-self:flex-start;margin-right:auto;text-align:left;}
+body.page-id-391 .elementor-545 .elementor-element-59b3182f .elementor-widget-container,body.page-id-391 .elementor-545 .elementor-element-59b3182f a{text-align:left;justify-content:flex-start;display:flex;}
+/* Buchungsseite Handy: WhatsApp-Box weg, stattdessen Leisten-Button "Noch Fragen?" (Cem 11.12.2026) */
+@media (max-width:767px){ body.page-id-391 .tf-form > .tf-wa-banner{display:none !important;} }
+</style>
+<script>
+/* Buchungsseite: WhatsApp-Button in der Handy-Leiste heisst "Noch Fragen?" (Cem 11.12.2026) */
+document.addEventListener('DOMContentLoaded',function(){
+  if(!document.body.classList.contains('page-id-391')){return;}
+  document.querySelectorAll('.tf-bar a.tf-wa, a.tf-wa').forEach(function(a){
+    a.childNodes.forEach(function(n){ if(n.nodeType===3 && /WhatsApp/.test(n.textContent)){ n.textContent=' Noch Fragen?'; } });
+  });
+});
+</script>

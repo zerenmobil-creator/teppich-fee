@@ -38,3 +38,4 @@
 - 11.12.2026: BRANDS – maschinell gewebte Orient-Design-Teppiche = Waschstraße (Cem).
 - 11.12.2026: 2_SEO – Abholservice-Seite 4127 dokumentiert.
 - 11.12.2026: 2_SEO – Ereignis startseite_zur_buchung.
+- 12.12.2026: website/ angelegt (Sicherung Plugin 1.0.15 + Elementor-Snippets); 1_WEBDESIGN Umbau Buchung/Kasse dokumentiert.

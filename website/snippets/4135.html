@@ -1,0 +1,826 @@
+<script>/* Eigene Besuche nicht messen (Cem 12.12.2026): Flag tf_intern per Admin-Leiste oder Link ?tf_intern=1 (aus: ?tf_intern=0) */
+(function(){try{var q=location.search;if(/[?&]tf_intern=1/.test(q))localStorage.setItem('tf_intern','1');if(/[?&]tf_intern=0/.test(q))localStorage.removeItem('tf_intern');
+function aus(){window['ga-disable-G-VS055PNKN9']=true;window['ga-disable-AW-17306382132']=true;}
+if(localStorage.getItem('tf_intern')==='1')aus();
+document.addEventListener('DOMContentLoaded',function(){if(document.getElementById('wpadminbar')||document.body.classList.contains('logged-in')){localStorage.setItem('tf_intern','1');aus();}});}catch(e){}})();</script>
+<style id="tf-kostenrechner-karten">
+/* Kostenrechner (kompakt, Startseite): Ueberschrift + Karten zentriert, Preis ohne Umbruch auf gleicher Hoehe, Hintergrund wie aeussere Box. Cem 11.12.2026 */
+.tf-form.tf-compact .tf-panel::before{text-align:center;}
+.tf-form.tf-compact .tf-type-card-inner{background:#fff3d6;align-items:center;justify-content:flex-start;text-align:center;}
+.tf-form.tf-compact .tf-type-name{text-align:center;min-height:2.6em;line-height:1.3;display:flex;align-items:center;justify-content:center;}
+.tf-form.tf-compact .tf-type-price{font-size:1.1em;line-height:1.2;text-align:center;white-space:nowrap;}
+.tf-form.tf-compact .tf-type-card input:checked + .tf-type-card-inner{background:#ffe6a8;}
+/* Rest des Rechners zentriert (Cem 11.12.2026), Teppichpreis-Zeile bleibt links/rechts */
+.tf-form.tf-compact .tf-field-group{text-align:center;}
+.tf-form.tf-compact .tf-field-group > .tf-label{display:block;text-align:center;}
+.tf-form.tf-compact .tf-type-unsure{margin-left:auto;margin-right:auto;justify-content:center;}
+.tf-form.tf-compact .tf-field-size{text-align:center;}
+.tf-form.tf-compact .tf-field-size input{text-align:center;}
+.tf-form.tf-compact .tf-area-line,.tf-form.tf-compact .tf-minarea-notice,.tf-form.tf-compact .tf-type-info{text-align:center;}
+/* Startseite: SEO-Textblock (Container 4c0e115) auf Handy/Tablet zentriert (Cem 11.12.2026) */
+@media (max-width:1024px){
+.elementor-65 .elementor-element-4c0e115 .elementor-widget-text-editor,
+.elementor-65 .elementor-element-4c0e115 .elementor-widget-text-editor *{text-align:center;}
+}
+/* Reihenfolge: erst Masse, dann Reinigungsart (Cem 11.12.2026) */
+.tf-form.tf-compact .tf-carpet{display:flex;flex-direction:column;}
+.tf-form.tf-compact .tf-carpet > .tf-carpet-head{order:0;}
+.tf-form.tf-compact .tf-carpet > .tf-field-group:nth-child(3){order:1;}
+.tf-form.tf-compact .tf-carpet > .tf-field-group:nth-child(2){order:2;}
+.tf-form.tf-compact .tf-carpet > .tf-field-group:nth-child(n+4){order:3;}
+.tf-form.tf-compact .tf-carpet > .tf-carpet-price{order:4;}
+.tf-form.tf-compact .tf-carpet > .tf-field-group:nth-child(2) > .tf-label.tf-label.tf-label.tf-label{display:block !important;text-align:center;margin-bottom:8px;}
+/* Buttons unten: weisse Box, schwarze Schrift (Cem 11.12.2026) */
+.tf-form.tf-compact .tf-btn.tf-btn-add.tf-btn-add,.tf-form.tf-compact .tf-btn.tf-btn-primary.tf-btn-primary{background:#fff !important;color:#111 !important;box-shadow:0 1px 3px rgba(0,0,0,.08) !important;}
+.tf-form.tf-compact .tf-btn.tf-btn-add.tf-btn-add{border:2px dashed #d7dde3 !important;}
+.tf-form.tf-compact .tf-btn.tf-btn-primary.tf-btn-primary{border:2px solid #fff !important;}
+.tf-form.tf-compact .tf-btn.tf-btn-add.tf-btn-add:hover,.tf-form.tf-compact .tf-btn.tf-btn-primary.tf-btn-primary:hover{background:#f6f6f6 !important;color:#111 !important;}
+.tf-form.tf-compact .tf-btn.tf-btn-add *,.tf-form.tf-compact .tf-btn.tf-btn-primary *{color:#111 !important;}
+/* Buchungsformular (alle Ansichten): erst Masse, dann Reinigungsart (Cem 11.12.2026) */
+.tf-form .tf-carpet{display:flex;flex-direction:column;}
+.tf-form .tf-carpet > .tf-carpet-head{order:0;}
+.tf-form .tf-carpet > .tf-field-group:nth-child(3){order:1;}
+.tf-form .tf-carpet > .tf-field-group:nth-child(2){order:2;}
+.tf-form .tf-carpet > .tf-field-group:nth-child(n+4){order:3;}
+.tf-form .tf-carpet > .tf-carpet-price{order:4;}
+
+/* Buchungsformular: Bereiche in Boxen, Ueberschriften zentriert darueber, Reinigungsart nebeneinander, Unsicher weiss, Zusatzpakete einzeilig + aufklappbar (Cem 11.12.2026) */
+.tf-form:not(.tf-compact) .tf-type-cards{grid-template-columns:1fr 1fr !important;gap:10px !important}
+.tf-form:not(.tf-compact) .tf-type-card,.tf-form:not(.tf-compact) .tf-type-card-inner{background-color:#fff}
+.tf-form:not(.tf-compact) .tf-type-card input:checked + .tf-type-card-inner{background-color:var(--tf-accent-light,#e7ebf3)}
+.tf-form:not(.tf-compact) .tf-type-card-inner{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;height:100%;box-sizing:border-box}
+.tf-form:not(.tf-compact) .tf-type-price{white-space:nowrap}
+.tf-form:not(.tf-compact) .tf-type-unsure{width:100% !important;justify-content:center !important;text-align:center !important;background:#fff !important;color:#10214e !important;border:1px solid #e3e6ee !important;border-radius:12px !important;margin-top:10px}
+.tf-form:not(.tf-compact) .tf-type-unsure *{color:#10214e !important}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group{position:relative !important;isolation:isolate;background:transparent !important;border:0 !important;padding:0 10px 14px !important;margin:0 0 18px 0 !important;box-sizing:border-box}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group::before{content:"";position:absolute;left:0;right:0;top:34px;bottom:0;background:#f4f6fa;border:1px solid #e3e6ee;border-radius:12px;z-index:-1}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group > .tf-label{display:block !important;text-align:center !important;line-height:24px !important;height:24px;margin:0 0 24px 0 !important;white-space:nowrap}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group input[type=number],.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group input[type=text]{background:#fff !important}
+.tf-form:not(.tf-compact) .tf-pkgs{display:grid !important;grid-template-columns:1fr !important;gap:8px !important}
+.tf-form:not(.tf-compact) .tf-pkgs .tf-pkg{position:relative !important}
+.tf-form:not(.tf-compact) .tf-pkgs .tf-pkg .tf-pkg-card{display:flex !important;flex-direction:row !important;align-items:center !important;gap:6px !important;padding:10px 48px 10px 8px !important;min-height:0 !important;height:auto !important;text-align:left !important;box-sizing:border-box !important;width:100% !important;background-color:#fff}
+.tf-form:not(.tf-compact) .tf-pkgs .tf-pkg-card input{margin:0 !important;position:static !important;flex:0 0 auto}
+.tf-form:not(.tf-compact) .tf-pkgs .tf-pkg-icon{font-size:1em !important;margin:0 !important;flex:0 0 36px !important;width:36px !important;text-align:center !important;line-height:1;white-space:nowrap;letter-spacing:-2px}
+.tf-form:not(.tf-compact) .tf-pkgs .tf-pkg-name{font-size:.85em !important;margin:0 !important;white-space:nowrap;flex:1 1 auto !important;min-width:0 !important}
+.tf-form:not(.tf-compact) .tf-pkgs .tf-pkg-price{font-size:.72em !important;margin:0 !important;white-space:nowrap;flex:0 0 76px !important;width:76px !important;text-align:left !important}
+.tf-form:not(.tf-compact) .tf-pkgs .tf-pkg-info-btn{position:absolute !important;right:4px !important;top:50% !important;transform:translateY(-50%) !important;margin:0 !important}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group.tf-klapp > .tf-label{cursor:pointer;user-select:none}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group.tf-klapp > .tf-label::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);margin-left:10px;transition:transform .2s}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group.tf-klapp.tf-offen > .tf-label::after{transform:translateY(1px) rotate(-135deg)}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group.tf-klapp:not(.tf-offen){padding-bottom:0 !important}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group.tf-klapp:not(.tf-offen)::before{display:none}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group.tf-klapp:not(.tf-offen) > :not(.tf-label){display:none !important}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group.tf-klapp:not(.tf-offen) > .tf-label{margin:0 -10px !important;background:#f4f6fa;border:1px solid #e3e6ee;border-radius:12px;height:auto;padding:10px 0}
+
+/* Kompakter: weniger Abstand zwischen Ueberschriften und Boxen (Cem 11.12.2026) */
+.tf-form:not(.tf-compact) .tf-carpet > .tf-carpet-head{margin-bottom:8px !important}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group{margin:0 0 10px 0 !important;padding-bottom:10px !important}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group > .tf-label{line-height:20px !important;height:20px;margin:0 0 16px 0 !important}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group::before{top:25px}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group.tf-klapp:not(.tf-offen){padding-bottom:0 !important}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group.tf-klapp:not(.tf-offen) > .tf-label{margin:0 -10px !important;padding:9px 0;height:auto}
+
+/* Teppichpreis-Zeile erst mit Preis zeigen (Cem 11.12.2026) */
+.tf-form:not(.tf-compact) .tf-carpet-price.tf-preis-leer{display:none !important}
+
+/* Schrittanzeige 1-2-3 ausgeblendet (Cem 11.12.2026) */
+.tf-form:not(.tf-compact) > .tf-steps{display:none !important}
+
+/* Buttons Buchungsformular + Gesamt-Leiste mit "Weiter" (Cem 11.12.2026) */
+.tf-form:not(.tf-compact) .tf-panel #tf-add-carpet.tf-btn-add{display:block !important;width:auto !important;margin:14px auto 6px !important;padding:9px 24px !important;background:#f4f6fa !important;color:#10214e !important;border:1px solid #e3e6ee !important;border-radius:12px !important;font-size:.95em !important;box-shadow:none !important}
+.tf-form:not(.tf-compact) .tf-panel #tf-add-carpet .tf-plus{color:#d32f2f !important;font-weight:700;margin-right:4px;font-size:1.35em;line-height:1;vertical-align:-2px}
+.tf-form:not(.tf-compact) .tf-panel .tf-subtotal-bar{display:none !important}
+.tf-form:not(.tf-compact) .tf-panel .tf-actions .tf-btn-primary{border-radius:12px !important}
+body.tf-weiter-leiste .tf-pricebar.is-on{display:flex !important;align-items:stretch !important;padding:0 !important;min-height:58px !important;cursor:pointer}
+body.tf-weiter-leiste .tf-pricebar > span:first-child{flex:0 0 auto;display:flex;align-items:center;padding-left:16px}
+body.tf-weiter-leiste .tf-pricebar > strong{flex:1 1 0;display:flex;align-items:center;padding:0 10px 0 8px;color:#fff !important;margin:0 !important}
+body.tf-weiter-leiste .tf-pricebar .tf-bar-next{flex:0 0 50%;display:flex;align-items:center;justify-content:center;border-left:1px solid rgba(255,255,255,.35);margin:8px 0;color:#F3B740;font-size:1.5em;font-weight:700;line-height:1.15}
+
+/* Preis erst zeigen, wenn alles ausgewaehlt ist (Cem 11.12.2026) */
+body.tf-preis-unvollstaendig .tf-pricebar{display:none !important}
+.tf-form:not(.tf-compact) .tf-carpet.tf-unvollstaendig .tf-carpet-price{display:none !important}
+
+/* X-Button weiss mit rotem Kreuz, "+ Teppich" breiter/groesser (Cem 11.12.2026) */
+.tf-form:not(.tf-compact) .tf-carpet-remove{background:#fff !important;color:#d32f2f !important;border:1px solid #e3e6ee !important;box-shadow:none !important}
+.tf-form:not(.tf-compact) .tf-carpet-remove:hover{background:#fff5f5 !important}
+.tf-form:not(.tf-compact) .tf-panel #tf-add-carpet.tf-btn-add{width:70% !important;max-width:360px;padding:13px 24px !important;font-size:1.08em !important}
+
+/* Handy: gelber Weiter-Button unten ausgeblendet, wenn die Leiste mit "Weiter" sichtbar ist (Cem 11.12.2026) */
+@media (max-width:767px){
+  body.tf-weiter-leiste:not(.tf-preis-unvollstaendig):has(.tf-pricebar.is-on .tf-bar-next) .tf-form:not(.tf-compact) .tf-panel .tf-actions [data-next]{display:none !important}
+}
+
+/* Adressschritt am Handy kompakt: Vor-/Nachname und PLZ/Ort nebeneinander (Cem 11.12.2026) */
+@media (max-width:767px){
+  .tf-form:not(.tf-compact) .tf-address .tf-field-row:not(:has([data-field="phone"])){display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px !important}
+  .tf-form:not(.tf-compact) .tf-address .tf-field-row:has([data-field="plz"]){grid-template-columns:38% 1fr !important}
+  .tf-form:not(.tf-compact) .tf-address .tf-field-row:has([data-field="phone"]){display:block !important}
+  .tf-form:not(.tf-compact) .tf-address .tf-field-row > .tf-field{min-width:0 !important;width:auto !important;margin:0 !important}
+  .tf-form:not(.tf-compact) .tf-address .tf-field{margin-bottom:10px !important}
+  .tf-form:not(.tf-compact) .tf-address .tf-field-row{margin-bottom:10px !important}
+  .tf-form:not(.tf-compact) .tf-address .tf-field-row:has([data-field="phone"]) > .tf-field{margin-bottom:10px !important}
+  .tf-form:not(.tf-compact) .tf-address .tf-field > span{font-size:.9em !important;margin-bottom:4px !important}
+  .tf-form:not(.tf-compact) .tf-address input,.tf-form:not(.tf-compact) .tf-address textarea{padding:10px 12px !important;min-height:0 !important;height:auto !important;font-size:16px !important}
+  .tf-form:not(.tf-compact) .tf-address textarea{min-height:70px !important}
+  .tf-form:not(.tf-compact) .tf-panel[data-panel="2"] .tf-section-hint{margin-bottom:10px !important}
+}
+
+/* Feste Zurueck-Leiste oben ab Schritt 2, nur Handy (Cem 11.12.2026) */
+.tf-zurueck-leiste{display:none}
+@media (max-width:767px){
+  body.tf-schritt-2 .tf-zurueck-leiste,body.tf-schritt-3 .tf-zurueck-leiste{display:flex;position:fixed;top:0;left:0;right:0;z-index:9990;height:50px;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e3e6ee;box-shadow:0 2px 8px rgba(16,33,78,.08);padding:0 14px;box-sizing:border-box;font-family:inherit}
+  .tf-zurueck-leiste button{background:none !important;border:0 !important;color:#10214e !important;font-size:1.05em;font-weight:700;padding:10px 6px !important;cursor:pointer;box-shadow:none !important}
+  .tf-zurueck-leiste span{color:#10214e;font-size:.9em;opacity:.75}
+  body.tf-schritt-2 .elementor-location-header,body.tf-schritt-3 .elementor-location-header{margin-top:50px}
+}
+
+/* PLZ-Pop-up bei "Weiter" + Mindestbestellwert-Optionen (Cem 11.12.2026) */
+.tf-pop{position:fixed;inset:0;z-index:2147483000;background:rgba(16,33,78,.55);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:768px){.tf-pop{align-items:center}}
+.tf-pop[hidden]{display:none}
+.tf-pop-box{position:relative;background:#fff;width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:22px 18px 28px;box-sizing:border-box;text-align:center;color:#10214e;max-height:92vh;overflow:auto}
+@media (min-width:768px){.tf-pop-box{border-radius:18px}}
+.tf-pop h3{margin:0 0 10px;font-size:1.2em;color:#10214e}
+.tf-pop .tf-pop-lab{display:block;margin:0 0 8px;font-size:.95em;color:#10214e}
+.tf-pop input{width:190px;max-width:75%;text-align:center;font-size:22px !important;letter-spacing:3px;padding:10px 12px !important;border:1px solid #d7dde3 !important;border-radius:12px !important;background:#fff !important;color:#10214e}
+.tf-pop input::placeholder{letter-spacing:0;font-size:17px;opacity:.6}
+.tf-pop .tf-pop-x{position:absolute;right:14px;top:12px;background:#fff !important;color:#d32f2f !important;border:1px solid #e3e6ee !important;border-radius:10px !important;width:38px;height:38px;padding:0 !important;font-size:24px !important;line-height:1;cursor:pointer;box-shadow:none !important}
+.tf-pop .tf-pop-msg{margin:12px 0 0;font-size:.95em;line-height:1.4}
+.tf-pop .tf-pop-msg.nein{color:#b42318}
+.tf-pop .tf-pop-msg a{color:#1b7a3a;font-weight:700}
+.tf-pop .tf-pop-opts{display:none;margin-top:14px;text-align:left}
+.tf-pop .tf-pop-opts.an{display:block}
+.tf-pop .tf-pop-opt{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 14px;background:#f4f6fa !important;border:1px solid #e3e6ee !important;border-radius:12px !important;color:#10214e !important;font-size:1em;text-align:left;cursor:pointer;line-height:1.3;box-shadow:none !important}
+.tf-pop .tf-pop-opt b{display:block;font-size:1.02em}
+.tf-pop .tf-pop-opt small{display:block;opacity:.8;margin-top:2px;font-weight:400}
+.tf-pop .tf-pop-opt,.tf-pop .tf-pop-opt b,.tf-pop .tf-pop-opt small{white-space:normal !important;overflow-wrap:anywhere}
+.tf-pop-box{overflow-x:hidden}
+.tf-pop .tf-pop-opt .tf-pop-l{display:inline-block;width:22px;height:22px;border-radius:50%;background:#10214e;color:#fff;text-align:center;font-size:.8em;line-height:22px;margin-right:8px;font-weight:700}
+.tf-pop button,.tf-pop .tf-pop-opt b,.tf-pop .tf-pop-opt small{font-family:inherit !important}
+.tf-pop .tf-pop-pkg{cursor:default}
+.tf-pop .tf-pop-pkg-btns{display:flex;gap:8px;margin-top:10px}
+.tf-pop .tf-pop-pkg-btns button{flex:1 1 0;background:#fff !important;border:1px solid #d7dde3 !important;border-radius:10px !important;color:#10214e !important;padding:9px 6px !important;font-size:.9em !important;font-weight:600;cursor:pointer;box-shadow:none !important;font-family:inherit !important;white-space:normal !important}
+.tf-pop .tf-pop-go{margin-top:14px;width:100%;padding:14px;border:0 !important;border-radius:12px !important;background:#10214e !important;color:#F3B740 !important;font-size:1.15em;font-weight:700;cursor:pointer}
+.tf-pop .tf-pop-go[hidden]{display:none}
+
+/* Pop-up starr: Hintergrund gesperrt (Cem 11.12.2026) */
+html.tf-pop-lock,html.tf-pop-lock body{overflow:hidden !important;overscroll-behavior:none}
+body.tf-pop-lock-b{position:fixed !important;left:0;right:0;width:100%}
+.tf-pop{overscroll-behavior:contain}
+.tf-pop-box{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+
+/* Pop-up am Handy oben verankert (Cem 11.12.2026) */
+@media (max-width:767px){.tf-pop{align-items:flex-start}.tf-pop-box{border-radius:0 0 18px 18px;padding-top:calc(16px + env(safe-area-inset-top,0px))}}
+
+html.tf-pop-lock .tf-pricebar,html.tf-pop-lock .tf-bar{visibility:hidden !important}
+
+/* Zurück-Leiste auch auf der Kasse, nur Handy (Cem 11.12.2026) */
+@media (max-width:767px){
+  body.tf-kasse .tf-zurueck-leiste{display:flex;position:fixed;top:0;left:0;right:0;z-index:9990;height:50px;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e3e6ee;box-shadow:0 2px 8px rgba(16,33,78,.08);padding:0 14px;box-sizing:border-box;font-family:inherit}
+  body.tf-kasse .elementor-location-header{margin-top:50px}
+}
+
+/* Rechnungsadresse = Abholadresse (Cem 11.12.2026) */
+.tf-form .tf-rechnung-toggle{margin-bottom:8px}
+body.tf-rechnung-gleich .woocommerce-billing-fields > h3,body.tf-rechnung-gleich .woocommerce-billing-fields__field-wrapper{display:none !important}
+.tf-rechnung-info{display:none;background:#f4f6fa;border:1px solid #e3e6ee;border-radius:12px;padding:12px 14px;margin:0 0 16px;color:#10214e;font-size:.95em;line-height:1.45}
+body.tf-rechnung-gleich .tf-rechnung-info{display:block}
+.tf-rechnung-info b{display:block;margin-bottom:2px}
+.tf-rechnung-info a{color:#10214e;text-decoration:underline;cursor:pointer;font-size:.9em}
+@media (max-width:767px){.tf-rechnung-info{text-align:center}}
+
+@media (max-width:767px){body .tf-zurueck-leiste{z-index:100000 !important}}
+
+/* Kasse: Gesamtbetrag oben (Cem 12.12.2026) */
+.tf-kasse-summe{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#10214E;color:#fff;border-radius:14px;padding:14px 18px;margin:0 0 16px;font-family:Satoshi,sans-serif}
+.tf-kasse-summe span{font-size:1em;opacity:.9}
+.tf-kasse-summe strong{font-size:1.35em;color:#fff;white-space:nowrap}
+.tf-kasse-summe small{display:block;font-size:.78em;opacity:.75;font-weight:400}
+@media (max-width:767px){.tf-kasse-summe{margin:0 0 14px}}
+
+/* Buchungsseite: ohne Überschrift/Einleitung, weniger Luft, Footer aufklappbar (Cem 12.12.2026) */
+body.page-id-391 .elementor-element-dcd79ed,body.page-id-391 .tf-intro{display:none !important}
+@media (max-width:767px){
+  body.page-id-391 .elementor-element-64a046a{padding-top:6px !important}
+  body.admin-bar.tf-schritt-2 .elementor-location-header,body.admin-bar.tf-schritt-3 .elementor-location-header,body.admin-bar.tf-kasse .elementor-location-header{margin-top:4px !important}
+}
+body.page-id-391 .elementor-element-47c524a .elementor-heading-title,body.page-id-16 .elementor-element-47c524a .elementor-heading-title{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:8px}
+body.page-id-391 .elementor-element-47c524a .elementor-heading-title::after,body.page-id-16 .elementor-element-47c524a .elementor-heading-title::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+body.page-id-391 .elementor-element-e791ac8.tf-ft-offen .elementor-element-47c524a .elementor-heading-title::after,body.page-id-16 .elementor-element-e791ac8.tf-ft-offen .elementor-element-47c524a .elementor-heading-title::after{transform:rotate(-135deg) translateY(-1px)}
+body.page-id-391 .elementor-element-e791ac8:not(.tf-ft-offen) .elementor-element-a2f298b,body.page-id-16 .elementor-element-e791ac8:not(.tf-ft-offen) .elementor-element-a2f298b{display:none !important}
+
+/* Buchungsseite Handy: Logo-Kopf fest oben, Zurück rechts daneben (Cem 12.12.2026) */
+@media (max-width:767px){
+  html:has(body.page-id-391){margin-top:0 !important}
+  body.page-id-391 #wpadminbar{display:none !important}
+  body.page-id-391{padding-top:56px !important}
+  body.page-id-391 .elementor-location-header{position:fixed !important;top:0;left:0;right:0;z-index:100001;background:#fff;box-shadow:0 2px 8px rgba(16,33,78,.08);margin-top:0 !important}
+  body.page-id-391 .tf-zurueck-leiste{left:auto !important;right:0 !important;height:56px !important;width:auto !important;background:transparent !important;border:0 !important;box-shadow:none !important;z-index:100002 !important;flex-direction:column;justify-content:center !important;align-items:flex-end !important;padding:0 12px !important;gap:0}
+  body.page-id-391 .tf-zurueck-leiste button{padding:2px 4px !important;font-size:1.02em;line-height:1.2}
+  body.page-id-391 .tf-zurueck-leiste span{font-size:.72em !important;line-height:1.2;padding-right:4px}
+}
+
+/* Kasse Handy: Kopf fest, ohne Google-Bewertung/Menü, Zurück rechts (Cem 12.12.2026) */
+@media (max-width:767px){
+  html:has(body.woocommerce-checkout:not(.woocommerce-order-received)){margin-top:0 !important}
+  body.woocommerce-checkout:not(.woocommerce-order-received) #wpadminbar{display:none !important}
+  body.woocommerce-checkout:not(.woocommerce-order-received){padding-top:75px !important}
+  body.woocommerce-checkout:not(.woocommerce-order-received) .elementor-location-header{position:fixed !important;top:0;left:0;right:0;z-index:100001;background:#fff;box-shadow:0 2px 8px rgba(16,33,78,.08);margin-top:0 !important}
+  body.woocommerce-checkout:not(.woocommerce-order-received) .elementor-location-header .elementor-element-7fb4b01,body.woocommerce-checkout:not(.woocommerce-order-received) .elementor-location-header .elementor-element-f8bc150{display:none !important}
+  body.woocommerce-checkout:not(.woocommerce-order-received) .tf-zurueck-leiste{left:auto !important;right:0 !important;height:75px !important;width:auto !important;background:transparent !important;border:0 !important;box-shadow:none !important;z-index:100002 !important;flex-direction:column;justify-content:center !important;align-items:flex-end !important;padding:0 14px !important;gap:0}
+  body.woocommerce-checkout:not(.woocommerce-order-received) .tf-zurueck-leiste button{padding:2px 4px !important;font-size:1.02em;line-height:1.2}
+  body.woocommerce-checkout:not(.woocommerce-order-received) .tf-zurueck-leiste span{font-size:.72em !important;line-height:1.2;padding-right:4px}
+}
+
+/* Kasse: leere Platzhalter-Bilder in der Zusammenfassung weg (Cem 12.12.2026) */
+.woocommerce-checkout-review-order-table .wc-gzd-cart-item-thumbnail:has(img.woocommerce-placeholder){display:none !important}
+
+/* Kasse: Zusammenfassung schlank (Cem 12.12.2026) */
+.woocommerce-checkout .woocommerce-checkout-review-order-table{background:#fff !important;border:1px solid #e3e6ee !important;border-radius:14px !important;border-collapse:separate !important;border-spacing:0 !important;overflow:hidden;box-shadow:0 4px 14px rgba(16,33,78,.05);margin:0 0 16px !important;width:100%}
+.woocommerce-checkout .woocommerce-checkout-review-order-table thead,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.cart-subtotal,.woocommerce-checkout .woocommerce-checkout-review-order-table .product-quantity{display:none !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr,.woocommerce-checkout .woocommerce-checkout-review-order-table td,.woocommerce-checkout .woocommerce-checkout-review-order-table th{background:transparent !important;border:0 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table td,.woocommerce-checkout .woocommerce-checkout-review-order-table th{padding:8px 16px !important;font-family:Satoshi,sans-serif;color:#10214E;vertical-align:top}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.cart_item td{padding-top:14px !important;padding-bottom:12px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table td.product-name{font-weight:700;font-size:16px;text-align:left}
+.woocommerce-checkout .woocommerce-checkout-review-order-table td.product-total{text-align:right;white-space:nowrap;font-weight:700;font-size:16px}
+.woocommerce-checkout .woocommerce-checkout-review-order-table dl.variation{display:block !important;margin:4px 0 0 !important;font-weight:400;font-size:13px;line-height:1.45;color:#5A6478}
+.woocommerce-checkout .woocommerce-checkout-review-order-table dl.variation dt{display:none !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table dl.variation dd{margin:0 !important;padding:0 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table dl.variation dd p{margin:0 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-total th,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-total td{border-top:1px solid #e3e6ee !important;padding-top:12px !important;padding-bottom:2px !important;font-size:19px !important;font-weight:800 !important;color:#10214E !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-total td{text-align:right}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-total td small,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-total .includes_tax{display:none !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-tax th,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-tax td{padding-top:0 !important;padding-bottom:14px !important;font-size:13px !important;font-weight:400 !important;color:#5A6478 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-tax td{text-align:right}
+
+/* Kasse: Rechnungsadresse in der Zusammenfassung (Cem 12.12.2026) */
+body.tf-rechnung-gleich .woocommerce-billing-fields{display:none !important}
+body:not(.tf-rechnung-gleich) .woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row{display:none !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row td{border-bottom:1px solid #e3e6ee !important;padding-top:14px !important;padding-bottom:12px !important;font-size:14px;line-height:1.45;color:#10214E;font-weight:400}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row small{display:block;font-size:12px;color:#5A6478;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row a{color:#10214E;text-decoration:underline;font-size:13px;cursor:pointer}
+
+body.tf-rechnung-gleich #customer_details .col-1{display:none !important}
+
+/* Kasse: Positionen je Teppich (Cem 12.12.2026) */
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-pos-on .wc-gzd-cart-item-name-wrapper,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-pos-on dl.variation{display:none !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:6px 0;font-weight:400;font-size:15px;color:#10214E}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row + .tf-pos-row{border-top:1px dashed #e3e6ee}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row b{font-weight:700}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row small{display:block;font-size:13px;color:#5A6478;line-height:1.4;margin-top:2px}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row > span{white-space:nowrap;font-weight:700}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-ausgleich{font-size:13px;color:#5A6478}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-ausgleich > span{font-weight:400}
+
+/* Kasse: Handy-Leiste Anrufen/WhatsApp/Buchen aus (Cem 12.12.2026) */
+body.page-id-16 .tf-bar{display:none !important}
+body.page-id-16{padding-bottom:0 !important}
+
+/* Kasse: Zusammenfassung als Briefbogen (Cem 12.12.2026) */
+.woocommerce-checkout .woocommerce-checkout-review-order-table.tf-beleg{background:#fff !important;border:0 !important;border-radius:3px !important;box-shadow:0 8px 28px rgba(16,33,78,.16),0 1px 3px rgba(16,33,78,.08) !important;border-top:5px solid #10214E !important;font-family:Satoshi,sans-serif}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-beleg-kopf td{padding:18px 18px 6px !important;border:0 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-beleg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-beleg-top img{height:30px;width:auto;display:block}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-beleg-titel{text-align:right;font-size:11px;color:#5A6478;line-height:1.4}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-beleg-titel b{display:block;font-size:15px;color:#10214E;letter-spacing:.02em}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row td{border-bottom:0 !important;padding:14px 18px 6px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row small{font-size:9.5px !important;text-transform:none !important;letter-spacing:0 !important;text-decoration:underline;color:#8a93a6 !important;margin-bottom:4px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row .tf-adr{display:block;font-size:14px;line-height:1.45;color:#10214E}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row a{font-size:11.5px !important;color:#5A6478 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.cart_item td{padding:14px 18px 6px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-kopf{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#5A6478;text-transform:uppercase;letter-spacing:.05em;border-bottom:1.5px solid #10214E;padding-bottom:5px;margin-bottom:2px}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row + .tf-pos-row{border-top:1px solid #eef0f5 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-summe td,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-summe th{padding:3px 18px !important;font-size:13px !important;font-weight:400 !important;color:#5A6478 !important;border:0 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-summe.tf-erste td,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-summe.tf-erste th{padding-top:12px !important;border-top:1px solid #e3e6ee !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-summe td{text-align:right}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-tax{display:none !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-total th,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-total td{border-top:0 !important;padding:8px 18px 18px !important;font-size:18px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-total td .woocommerce-Price-amount{border-bottom:3px double #10214E;padding-bottom:1px}
+
+/* Kasse: Überschrift klein in Box (Cem 12.12.2026) */
+body.page-id-16 .page-header{margin:0 !important;padding:0 !important}
+body.page-id-16 .page-header h1.entry-title{font-size:20px !important;line-height:1.2 !important;margin:10px 10px 12px !important;width:auto !important;max-width:none !important;box-sizing:border-box;padding:10px 14px !important;background:#f4f6fa;border:1px solid #e3e6ee;border-radius:12px;text-align:center;color:#10214E}
+
+/* Kasse: Zahlungsarten als Kacheln 2 nebeneinander (Cem 12.12.2026) */
+.woocommerce-checkout #payment{background:transparent !important}
+.woocommerce-checkout #payment ul.wc_payment_methods{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;border:0 !important;padding:0 !important;margin:0 0 10px !important;list-style:none !important}
+.woocommerce-checkout #payment ul.wc_payment_methods::before,.woocommerce-checkout #payment ul.wc_payment_methods::after{display:none !important}
+.woocommerce-checkout #payment li.wc_payment_method{position:relative;list-style:none !important;background:#fff;border:1.5px solid #e3e6ee;border-radius:14px;padding:10px 8px !important;margin:0 !important;min-height:70px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;box-shadow:0 4px 14px rgba(16,33,78,.05);transition:background .15s,border-color .15s;cursor:pointer}
+.woocommerce-checkout #payment li.wc_payment_method:has(> input:checked){background:#FFF3D6;border-color:#F3B740}
+.woocommerce-checkout #payment li.wc_payment_method > input.input-radio{position:absolute !important;opacity:0 !important;width:1px;height:1px;margin:0 !important;pointer-events:none}
+.woocommerce-checkout #payment li.wc_payment_method > label{display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0 !important;padding:0 !important;font-family:Satoshi,sans-serif;font-weight:700;font-size:14px;line-height:1.2;color:#10214E;cursor:pointer;width:100%;text-align:center}
+.woocommerce-checkout #payment li.wc_payment_method > label::before,.woocommerce-checkout #payment li.wc_payment_method > label::after{display:none !important}
+.woocommerce-checkout #payment .tf-pay-ico svg{display:block;margin:0 !important;width:22px;height:22px}
+.woocommerce-checkout #payment li.wc_payment_method > label .mollie-gateway-icon{margin:2px 0 0 !important;max-height:16px;max-width:100%;width:auto;float:none !important}
+.woocommerce-checkout #payment li.wc_payment_method div.payment_box{display:none !important}
+.woocommerce-checkout #payment li.wc_payment_method:has(> input:checked):has(.mollie-components){grid-column:1/-1}
+.woocommerce-checkout #payment li.wc_payment_method:has(> input:checked) div.payment_box:has(.mollie-components){display:block !important;background:transparent !important;padding:10px 4px 2px !important;margin:0 !important;text-align:left;font-weight:400;cursor:auto}
+.woocommerce-checkout #payment div.payment_box:has(.mollie-components)::before{display:none !important}
+.woocommerce-checkout #payment .tf-pay-info{grid-column:1/-1;font-size:14px;line-height:1.5;color:#5A6478;text-align:center;padding:2px 6px 8px}
+.woocommerce-checkout #payment .tf-pay-info p{margin:0}
+
+/* Kasse: Überschrift Zahlungsart zentriert (Cem 12.12.2026) */
+body.page-id-16 #order_payment_heading{text-align:center !important}
+
+/* Kasse: Bar ganz unten, kein Hinweistext (Cem 12.12.2026) */
+.woocommerce-checkout #payment li.wc_payment_method.payment_method_cod{order:99}
+.woocommerce-checkout #payment .tf-pay-info{display:none !important}
+
+/* Kasse: Zusammenfassung kompakt, passt auf einen Bildschirm (Cem 12.12.2026) */
+body.page-id-16 #order_review_heading{margin:0 0 8px !important;font-size:22px !important;text-align:center}
+body.page-id-16 .e-checkout__order_review-2 .checkbox-legal,body.page-id-16 .e-checkout__order_review-2 .checkbox-legal label{font-size:13px !important;line-height:1.4 !important;margin:0 0 8px !important;padding:0 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table{margin:0 0 10px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-beleg-kopf td{padding:10px 14px 0 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-beleg-top img{height:24px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-beleg-titel{font-size:10px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-beleg-titel b{font-size:13.5px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row td{padding:8px 14px 2px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row small{margin-bottom:2px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row .tf-adr{font-size:13.5px !important;line-height:1.35 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-rechnung-row a{font-size:11px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.cart_item td{padding:8px 14px 2px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-kopf{font-size:10px !important;padding-bottom:3px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row{padding:4px 0 !important;font-size:14px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row small{font-size:12px !important;margin-top:0 !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-summe td,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-summe th{padding:1px 14px !important;font-size:12.5px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-summe.tf-erste td,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.tf-summe.tf-erste th{padding-top:8px !important}
+.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-total th,.woocommerce-checkout .woocommerce-checkout-review-order-table tr.order-total td{padding:5px 14px 12px !important;font-size:17px !important}
+body.page-id-16 #place_order{margin-top:4px !important}
+
+/* Kasse: Positionen bündig, Pos. N kleiner (Cem 12.12.2026) */
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row > div:has(> b){display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row > div:has(> b) > b{grid-row:span 2;font-size:12px !important;font-weight:700;color:#5A6478;white-space:nowrap}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row > div:has(> b) > small{grid-column:2}
+.woocommerce-checkout .woocommerce-checkout-review-order-table .tf-pos-row.tf-pos-ausgleich{font-size:12.5px !important;color:#5A6478}
+
+/* Kasse kompakter + Footer ohne Luft (Cem 12.12.2026) */
+body.page-id-16 #order_review_heading{display:none !important}
+body.page-id-16 .e-checkout__order_review-2{padding-top:12px !important;padding-bottom:12px !important}
+body.page-id-391 .elementor-location-footer .elementor-element-42cf2c6,body.page-id-16 .elementor-location-footer .elementor-element-42cf2c6{padding:4px 0 !important;min-height:0 !important}
+body.page-id-391 .elementor-location-footer .elementor-element-42cf2c6 > .e-con-inner,body.page-id-16 .elementor-location-footer .elementor-element-42cf2c6 > .e-con-inner{padding:0 !important;gap:0 !important;min-height:0 !important}
+/* 20612da enthaelt die Handy-Leiste .tf-bar (7fb4a01) -> nur Einsatzgebiete ausblenden, Container ohne Hoehe */
+body.page-id-391 .elementor-location-footer .elementor-element-20612da,body.page-id-16 .elementor-location-footer .elementor-element-20612da{padding:0 !important;margin:0 !important;min-height:0 !important}
+body.page-id-391 .elementor-location-footer .elementor-element-20612da > .e-con-inner,body.page-id-16 .elementor-location-footer .elementor-element-20612da > .e-con-inner{padding:0 !important;gap:0 !important;min-height:0 !important}
+body.page-id-391 .elementor-location-footer .elementor-element-3833096,body.page-id-16 .elementor-location-footer .elementor-element-3833096{display:none !important}
+
+/* Buchung Schritt 3 Übersicht kompakt (Cem 12.12.2026) */
+@media (max-width:767px){
+  body.page-id-391 .tf-form .tf-actions [data-prev]{display:none !important}
+  body.page-id-391 .tf-panel[data-panel="3"] .tf-section-title{margin:4px 0 8px !important;font-size:18px !important;text-align:center}
+  body.page-id-391 .tf-panel[data-panel="3"] .tf-summary{padding:10px 12px !important;margin-bottom:10px !important}
+  body.page-id-391 .tf-panel[data-panel="3"] .tf-summary-row{padding:4px 0 8px !important}
+  body.page-id-391 .tf-panel[data-panel="3"] .tf-summary-meta{font-size:12.5px !important;line-height:1.4 !important}
+  body.page-id-391 .tf-panel[data-panel="3"] .tf-summary-addr{padding-top:8px !important;margin-top:4px !important;font-size:13.5px !important;line-height:1.4 !important}
+  body.page-id-391 .tf-panel[data-panel="3"] .tf-total-bar{padding:10px 14px !important;margin-bottom:6px !important}
+  body.page-id-391 .tf-panel[data-panel="3"] .tf-total-note{font-size:12px !important;line-height:1.4 !important;margin:0 0 10px !important;text-align:center}
+  body.page-id-391 .tf-form .tf-actions{margin-top:6px !important}
+}
+
+/* Buchung Schritt 1 Handy kompakt, + Teppich ohne Scrollen sichtbar (Cem 12.12.2026) */
+@media (max-width:767px){
+.tf-form:not(.tf-compact) .tf-carpet{padding:12px 12px 6px !important;margin-bottom:10px !important}
+.tf-form:not(.tf-compact) .tf-carpet-head{margin-bottom:4px !important}
+.tf-form:not(.tf-compact) .tf-carpet-title{font-size:15px !important}
+.tf-form:not(.tf-compact) .tf-carpet .tf-field-group{margin-bottom:6px !important;padding:0 8px 8px !important}
+.tf-form:not(.tf-compact) .tf-carpet .tf-field-group:not(.tf-klapp) > .tf-label{margin-bottom:6px !important;font-size:14px !important}
+.tf-form:not(.tf-compact) .tf-size-row label span{font-size:12.5px !important;margin-bottom:3px !important}
+.tf-form:not(.tf-compact) .tf-size-row input{padding:7px 10px !important;min-height:0 !important;height:38px !important}
+.tf-form:not(.tf-compact) .tf-size-row small,.tf-form:not(.tf-compact) .tf-size-row .tf-hint{margin-top:2px !important;font-size:11px !important}
+.tf-form:not(.tf-compact) .tf-type-card-inner{padding:8px 6px !important}
+.tf-form:not(.tf-compact) .tf-type-name,.tf-form:not(.tf-compact) .tf-type-price{font-size:14px !important}
+.tf-form:not(.tf-compact) .tf-type-unsure{padding:8px 12px !important;margin-top:6px !important;font-size:13px !important}
+.tf-form:not(.tf-compact) .tf-klapp .tf-label{padding:6px 0 !important;font-size:14px !important}
+.tf-form:not(.tf-compact) .tf-btn-add{margin-top:4px !important;padding:9px 20px !important}
+}
+
+/* Schritt 1 Handy noch kompakter (Cem 12.12.2026): Info nur Link, Zusatzpakete+Foto nebeneinander, Titel bei 1 Teppich aus */
+@media (max-width:767px){
+.tf-form:not(.tf-compact) .tf-type-info{padding:6px 10px !important;margin-top:6px !important}
+.tf-form:not(.tf-compact) .tf-type-info ul{display:none !important}
+.tf-form:not(.tf-compact) .tf-type-info p{margin:0 !important;font-size:12px !important;line-height:1.3 !important}
+.tf-form:not(.tf-compact) .tf-carpet{flex-direction:row !important;flex-wrap:wrap !important;column-gap:6px !important}
+.tf-form:not(.tf-compact) .tf-carpet > *{flex:0 0 100% !important;max-width:100% !important;box-sizing:border-box}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-klapp:not(.tf-offen){flex:1 1 calc(50% - 3px) !important;max-width:none !important}
+.tf-form:not(.tf-compact) .tf-carpet > .tf-klapp:not(.tf-offen) .tf-label{font-size:13px !important;white-space:nowrap}
+.tf-form:not(.tf-compact) .tf-klapp:not(.tf-offen) .tf-opt{display:none}
+.tf-form:not(.tf-compact) .tf-carpets .tf-carpet:only-child .tf-carpet-head{display:none !important}
+.tf-form:not(.tf-compact) .tf-carpet-price{padding-top:6px !important;padding-bottom:4px !important;margin-top:0 !important}
+.tf-form:not(.tf-compact) .tf-area-line{margin:4px 0 0 !important;font-size:12px !important}
+}
+
+/* Reinigungsart-Karten: Preise auf einer Linie (Cem 12.12.2026) */
+.tf-form:not(.tf-compact) .tf-type-cards{align-items:stretch !important}
+.tf-form:not(.tf-compact) .tf-type-card{display:flex !important}
+.tf-form:not(.tf-compact) .tf-type-card-inner{display:flex !important;flex-direction:column !important;justify-content:space-between !important;align-items:center !important;width:100%;height:100%;box-sizing:border-box}
+.tf-form:not(.tf-compact) .tf-type-name{flex:1 1 auto;display:flex !important;align-items:center;justify-content:center}
+.tf-form:not(.tf-compact) .tf-type-price{margin-top:4px !important}
+
+/* Schritt 1 Handy: gelber Knopf (Adresseingabe) nie zeigen, Weiter nur ueber die Leiste (Cem 12.12.2026) */
+@media (max-width:767px){
+body.tf-schritt-1 .tf-form:not(.tf-compact) .tf-panel.is-active [data-next]{display:none !important}
+body.tf-schritt-1 .tf-form:not(.tf-compact) .tf-panel.is-active .tf-actions:not(:has(> :not([data-next]):not([hidden]))){display:none !important}
+}
+
+/* Hybrid „Teppich-Fee entscheidet“ (Cem 12.12.2026) */
+.tf-form .tf-fee-btn{display:block;width:100%;margin:0 0 6px;padding:11px 12px;border:2px solid #10214E;border-radius:10px;background:#10214E;color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-align:center}
+.tf-form .tf-fee-btn:hover{background:#1b3170}
+.tf-form .tf-fee-txt{font-size:12.5px;line-height:1.35;color:#555;margin:0 0 10px;text-align:center}
+.tf-form .tf-fee-oder{font-size:12px;color:#888;text-align:center;margin:0 0 6px}
+.tf-form .tf-fee-badge{display:none;border:2px solid #10214E;background:#fff;border-radius:10px;padding:10px 12px;text-align:center}
+.tf-form .tf-fee-badge strong{display:block;color:#10214E;font-size:15px}
+.tf-form .tf-fee-badge span{display:block;font-size:12.5px;color:#555;margin-top:2px}
+.tf-form .tf-fee-badge button{margin-top:6px;background:none;border:0;padding:0;color:#2a5bd7;text-decoration:underline;font-size:12.5px;cursor:pointer}
+.tf-form .tf-carpet.tf-fee .tf-fee-badge{display:block}
+.tf-form .tf-carpet.tf-fee .tf-type-cards,.tf-form .tf-carpet.tf-fee .tf-type-unsure,.tf-form .tf-carpet.tf-fee .tf-type-info{display:none !important}
+.tf-form .tf-carpet.tf-fee [data-carpet-price]::before,body.tf-hat-fee .tf-form:not(.tf-compact) .tf-pricebar strong::before,body.tf-hat-fee .tf-pricebar strong::before{content:"ab\00a0"}
+.tf-form .tf-summary-fee-note{margin:8px 0;padding:8px 10px;border-radius:8px;background:#FFF3D6;border:1px solid #F3B740;font-size:12.5px;line-height:1.35;text-align:center}
+.tf-form .tf-info-unsure > p:not(.tf-fee-txt):not(.tf-fee-oder){display:none !important}
+
+/* Hybrid: Schritt 3 + Kasse „Preis wird nach Pruefung berechnet“ (Cem 12.12.2026) */
+body.tf-hat-fee .tf-form:not(.tf-compact) .tf-total-bar strong.tf-total::before{content:"ab\00a0"}
+.tf-pos-row.tf-pos-fee > span::before{content:"ab\00a0"}
+tr.tf-fee-hinweis td{padding:8px 10px !important;background:#FFF3D6;border:1px solid #F3B740 !important;border-radius:8px;font-size:12.5px !important;line-height:1.35;text-align:center;font-weight:400 !important}
+</style>
+<script>
+/* "Unsicher, welche Reinigung passt?": gewaehlte Reinigungsart wird abgewaehlt; Wahl einer Art schliesst den Unsicher-Hinweis (Cem 11.12.2026) */
+document.addEventListener('click',function(e){
+  var u=e.target.closest && e.target.closest('[data-unsure]'); if(!u){return;}
+  setTimeout(function(){
+    if(u.getAttribute('aria-expanded')!=='true'){return;}
+    var c=u.closest('[data-carpet]'); if(!c){return;}
+    delete c.dataset.userType;
+    c.querySelectorAll('[data-type]:checked').forEach(function(r){r.checked=false;});
+    c.querySelectorAll('.tf-type-info:not(.tf-info-unsure):not(.tf-pkg-info)').forEach(function(i){i.hidden=true;});
+    var w=c.querySelector('[data-width]'); if(w){w.dispatchEvent(new Event('input',{bubbles:true}));}
+  },0);
+},true);
+document.addEventListener('change',function(e){
+  var r=e.target; if(!r || !r.matches || !r.matches('[data-type]') || !r.checked){return;}
+  var c=r.closest('[data-carpet]'); if(!c){return;}
+  var u=c.querySelector('[data-unsure]'), i=c.querySelector('.tf-info-unsure');
+  if(i){i.hidden=true;} if(u){u.setAttribute('aria-expanded','false');}
+});
+</script>
+<script>
+/* Buchungsformular: Sternchen weg, Fotos-Ueberschrift, Zusatzpakete aufklappbar (Cem 11.12.2026) */
+(function(){
+  function prep(root){
+    (root||document).querySelectorAll('.tf-form:not(.tf-compact) .tf-carpet > .tf-field-group > .tf-label').forEach(function(l){
+      if(l.dataset.tfPrep){return;} l.dataset.tfPrep='1';
+      l.textContent=l.textContent.replace(/\s*\*\s*$/,'');
+      if(/^Fotos? von Verschmutzungen/i.test(l.textContent.trim())){l.textContent='Foto vom Teppich (optional)';}
+      var g=l.parentNode;
+      if(g.querySelector('.tf-pkgs') || g.querySelector('[data-dropzone]')){
+        g.classList.add('tf-klapp');
+        if(g.querySelector('[data-pkg]:checked') || g.querySelector('[data-photos] > *')){g.classList.add('tf-offen');}
+        l.setAttribute('role','button'); l.setAttribute('tabindex','0');
+      }
+    });
+  }
+  document.addEventListener('click',function(e){
+    var l=e.target.closest && e.target.closest('.tf-klapp > .tf-label'); if(!l){return;}
+    l.parentNode.classList.toggle('tf-offen');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter' && e.key!==' '){return;}
+    var l=e.target.closest && e.target.closest('.tf-klapp > .tf-label'); if(!l){return;}
+    e.preventDefault(); l.parentNode.classList.toggle('tf-offen');
+  });
+  function start(){
+    prep();
+    new MutationObserver(function(){prep();}).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
+<script>
+/* Preiszeile: "Teppich 1/2/..." statt "Teppichpreis", erst sichtbar wenn ein Preis da ist (Cem 11.12.2026) */
+(function(){
+  function upd(){
+    document.querySelectorAll('.tf-form:not(.tf-compact) .tf-carpet').forEach(function(c){
+      var row=c.querySelector('.tf-carpet-price'); if(!row){return;}
+      var lab=row.querySelector('span'), val=row.querySelector('[data-carpet-price]'), num=c.querySelector('.tf-carpet-num');
+      var t='Teppich '+(num?num.textContent.trim():'');
+      if(lab && lab.textContent!==t){lab.textContent=t;}
+      var leer=!val || !/\d/.test(val.textContent);
+      if(row.classList.contains('tf-preis-leer')!==leer){row.classList.toggle('tf-preis-leer',leer);}
+    });
+  }
+  function start(){
+    upd();
+    new MutationObserver(upd).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
+<script>
+/* "+ Teppich", "Adresseingabe", Gesamt-Leiste mit "Weiter" (Cem 11.12.2026) */
+(function(){
+  function form(){return document.querySelector('.tf-form:not(.tf-compact)');}
+  function aktiverButton(){var f=form(); if(!f){return null;} var p=f.querySelector('.tf-panel.is-active'); return p ? p.querySelector('.tf-actions .tf-btn-primary') : null;}
+  function prep(){
+    var f=form(); if(!f){return;}
+    var add=f.querySelector('#tf-add-carpet');
+    if(add && !add.dataset.tfPrep){add.dataset.tfPrep='1'; add.innerHTML='<span class="tf-plus" aria-hidden="true">＋</span> Teppich';}
+    var nx=f.querySelector('.tf-panel[data-panel="1"] .tf-actions .tf-btn-primary');
+    if(nx && nx.textContent.trim()!=='Adresseingabe'){nx.textContent='Adresseingabe';}
+    var bar=document.querySelector('.tf-pricebar');
+    if(bar && !bar.dataset.tfPrep){
+      bar.dataset.tfPrep='1'; document.body.classList.add('tf-weiter-leiste');
+      var l=bar.querySelector('span'); if(l){l.textContent='Gesamt:';}
+      var w=document.createElement('span'); w.className='tf-bar-next'; w.textContent='Weiter'; bar.appendChild(w);
+      bar.setAttribute('role','button'); bar.setAttribute('tabindex','0');
+      var go=function(){var b=aktiverButton(); if(b){b.click();}};
+      bar.addEventListener('click',go);
+      bar.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+    }
+    if(bar){var b=aktiverButton(); var w2=bar.querySelector('.tf-bar-next'); if(w2){w2.style.display=b?'':'none';}}
+  }
+  function start(){prep(); new MutationObserver(prep).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
+<script>
+/* Preis erst zeigen, wenn Masse im erlaubten Bereich und Reinigungsart gewaehlt (Cem 11.12.2026) */
+(function(){
+  function ok(inp){if(!inp){return false;} var v=parseFloat(String(inp.value).replace(',','.')); if(!(v>0)){return false;} var mi=parseFloat(inp.min), ma=parseFloat(inp.max); if(!isNaN(mi)&&v<mi){return false;} if(!isNaN(ma)&&v>ma){return false;} return true;}
+  function check(){
+    var f=document.querySelector('.tf-form:not(.tf-compact)'); if(!f){return;}
+    var alle=true, einer=false, summe=0, cs=f.querySelectorAll('.tf-carpet');
+    cs.forEach(function(c){
+      var fertig=ok(c.querySelector('[data-width]')) && ok(c.querySelector('[data-length]')) && !!c.querySelector('[data-type]:checked');
+      if(c.classList.contains('tf-unvollstaendig')===fertig){c.classList.toggle('tf-unvollstaendig',!fertig);}
+      if(!fertig){alle=false;} else {einer=true; var p=c.querySelector('[data-carpet-price]'); var n=p?parseFloat(p.textContent.replace(/[^0-9,]/g,'').replace(',','.')):NaN; if(!isNaN(n)){summe+=n;}}
+    });
+    var leer=!einer;
+    if(document.body.classList.contains('tf-preis-unvollstaendig')!==leer){document.body.classList.toggle('tf-preis-unvollstaendig',leer);}
+    /* Leiste zaehlt nur fertig ausgefuellte Teppiche (Cem 11.12.2026) */
+    if(einer && !alle){var s=document.querySelector('.tf-pricebar > strong'); var t=summe.toFixed(2).replace('.',',')+' €'; if(s && s.textContent!==t){s.textContent=t;}}
+  }
+  function later(){setTimeout(check,0);}
+  document.addEventListener('input',later,true);
+  document.addEventListener('change',later,true);
+  document.addEventListener('click',later,true);
+  function start(){check(); new MutationObserver(later).observe(document.body,{childList:true,subtree:true});}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
+<script>
+/* Nach "+ Teppich": neuen Teppich oben am Bildschirmrand zeigen (Cem 11.12.2026) */
+document.addEventListener('click',function(e){
+  var b=e.target.closest && e.target.closest('.tf-form:not(.tf-compact) #tf-add-carpet'); if(!b){return;}
+  setTimeout(function(){
+    var cs=document.querySelectorAll('.tf-form:not(.tf-compact) .tf-carpet'); var c=cs[cs.length-1]; if(!c){return;}
+    var top=c.getBoundingClientRect().top+window.pageYOffset-(window.innerWidth<=767?68:12);
+    window.scrollTo({top:top,behavior:'smooth'});
+  },60);
+});
+</script>
+<script>
+/* Zurueck-Leiste oben + Handy-Zurueck-Geste fuehrt zum vorigen Schritt (Cem 11.12.2026) */
+(function(){
+  var namen={2:'Schritt 2 von 3 · Adresse',3:'Schritt 3 von 3 · Übersicht'};
+  var leiste=null, letzter=1;
+  function form(){return document.querySelector('.tf-form:not(.tf-compact)');}
+  function schritt(){var f=form(); var p=f&&f.querySelector('.tf-panel.is-active'); return p?parseInt(p.dataset.panel,10)||1:1;}
+  function zurueck(){var f=form(); var b=f&&f.querySelector('.tf-panel.is-active [data-prev]'); if(b){b.click(); setTimeout(function(){window.scrollTo({top:(f.getBoundingClientRect().top+window.pageYOffset-60),behavior:'smooth'});},60);}}
+  function upd(){
+    var f=form(); if(!f){return;}
+    if(!leiste){
+      leiste=document.createElement('div'); leiste.className='tf-zurueck-leiste';
+      leiste.innerHTML='<button type="button">‹ Zurück</button><span></span>';
+      leiste.querySelector('button').addEventListener('click',function(){ if(history.state&&history.state.tfStep){history.back();}else{zurueck();} });
+      document.body.appendChild(leiste);
+    }
+    var s=schritt();
+    [1,2,3].forEach(function(n){document.body.classList.toggle('tf-schritt-'+n,n===s);});
+    var sp=leiste.querySelector('span'); var t=namen[s]||''; if(sp.textContent!==t){sp.textContent=t;}
+    if(s>letzter){try{history.pushState({tfStep:s},'');}catch(e){}}
+    letzter=s;
+  }
+  window.addEventListener('popstate',function(){ if(schritt()>1){zurueck();} });
+  function start(){upd(); new MutationObserver(function(){setTimeout(upd,0);}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}
+})();
+</script>
+<script>
+/* PLZ-Pop-up bei "Weiter" mit Mindestbestellwert-Optionen A/B/C (Cem 11.12.2026) */
+(function(){
+  var D={}, erlaubt=[], durch=false, ausgleich=false;
+  function lade(){D=window.TF_DATA||{}; erlaubt=regeln(D.allowedPlz);}
+  function regeln(raw){var r=[];String(raw||'').split(/[\s,;]+/).forEach(function(t){if(!t){return;}var p=t.split('-');var a=parseInt(p[0],10),b=parseInt(p[1]||p[0],10);if(!isNaN(a)){r.push([a,isNaN(b)?a:b]);}});return r;}
+  function imGebiet(n){if(!erlaubt.length){return true;}for(var i=0;i<erlaubt.length;i++){if(n>=erlaubt[i][0]&&n<=erlaubt[i][1]){return true;}}return false;}
+  function minFuer(n){var m=Number(D.minOrder)||0;(D.minOrderZones||[]).forEach(function(z){regeln(z.plz).forEach(function(r){if(n>=r[0]&&n<=r[1]){m=Math.max(m,Number(z.min)||0);}});});return m;}
+  function euro(x){return (Math.round(x*100)/100).toFixed(2).replace('.',',')+' €';}
+  function form(){return document.querySelector('.tf-form:not(.tf-compact)');}
+  function pickupPlz(){var f=form();return f&&f.querySelector('[data-address="pickup"] [data-field="plz"]');}
+  function zahl(t){var n=parseFloat(String(t||'').replace(/[^0-9,]/g,'').replace(',','.'));return isNaN(n)?0:n;}
+  function summen(){var f=form(),sub=0,hand=0;f.querySelectorAll('.tf-carpet').forEach(function(c){sub+=zahl((c.querySelector('[data-carpet-price]')||{}).textContent);var t=c.querySelector('[data-type]:checked');if(t&&t.value==='auto'){var w=parseFloat(c.querySelector('[data-width]').value)||0,l=parseFloat(c.querySelector('[data-length]').value)||0;hand+=w*l/10000*((Number(D.rateHand)||16)-(Number(D.rateAuto)||8));}});return {sub:sub,hand:sub+hand,autoDa:hand>0};}
+  var pop=null;
+  function bauen(){
+    if(pop){return pop;}
+    pop=document.createElement('div');pop.className='tf-pop';pop.hidden=true;
+    pop.innerHTML='<div class="tf-pop-box" role="dialog" aria-modal="true"><button type="button" class="tf-pop-x" aria-label="Schließen">×</button><h3>Wo sollen wir abholen?</h3><label class="tf-pop-lab" for="tf-pop-plz">Bitte geben Sie Ihre Postleitzahl ein:</label><input id="tf-pop-plz" type="text" inputmode="numeric" maxlength="5" placeholder="PLZ eingeben" autocomplete="postal-code"><div class="tf-pop-msg"></div><div class="tf-pop-opts"></div><button type="button" class="tf-pop-go" hidden>Weiter</button></div>';
+    document.body.appendChild(pop);
+    pop.querySelector('.tf-pop-x').addEventListener('click',zu);
+    pop.addEventListener('click',function(e){if(e.target===pop){zu();}});
+    pop.querySelector('input').addEventListener('input',pruefen);
+    pop.querySelector('.tf-pop-go').addEventListener('click',weiter);
+    pop.querySelector('.tf-pop-opts').addEventListener('click',function(e){var o=e.target.closest('[data-opt]');if(!o){return;}var k=o.dataset.opt;
+      if(k==='hand'){form().querySelectorAll('.tf-carpet [data-type][value="hand"]').forEach(function(r){if(!r.checked){r.click();}});zu();setTimeout(weiter,250);}
+      if(k==='mehr'){zu();var a=form().querySelector('#tf-add-carpet');if(a){a.click();}}
+      if(k==='diff'){ausgleich=true;zu();weiter();}
+      if(k==='pakete'){paketListe();}
+      if(k==='zurueck'){pruefen();}
+      if(k.indexOf('pkg:')===0){var art=k.slice(4),neu=letzteSub+paketPreis(art);form().querySelectorAll('.tf-carpet [data-pkg][value="'+art+'"]').forEach(function(x){if(!x.checked){x.click();}});if(neu<letzteMin){ausgleich=true;}zu();setTimeout(weiter,250);}
+    });
+    return pop;
+  }
+  var letzteMin=0, letzteSub=0;
+  function flaeche(nurOhne){var f=form(),m=0;f.querySelectorAll('.tf-carpet').forEach(function(c){if(nurOhne&&c.querySelector('[data-pkg][value="'+nurOhne+'"]:checked')){return;}var w=parseFloat(c.querySelector('[data-width]').value)||0,l=parseFloat(c.querySelector('[data-length]').value)||0;m+=w*l/10000;});return m;}
+  function paketPreis(art){var r=(D.pkgRates||{})[art]||0;return Math.round(flaeche(art)*r*100)/100;}
+  function paketListe(){
+    var opts=pop.querySelector('.tf-pop-opts'),lab=D.pkgLabels||{},h='';
+    Object.keys(D.pkgRates||{}).forEach(function(art){var p=paketPreis(art);if(p<=0){return;}var neu=letzteSub+p;
+      var rest=neu<letzteMin?euro(neu)+' + '+euro(letzteMin-neu)+' Ausgleich = '+euro(letzteMin):'Neuer Preis: '+euro(neu)+' – Mindestbestellwert erreicht';
+      h+='<button type="button" class="tf-pop-opt" data-opt="pkg:'+art+'"><b>'+(lab[art]||art)+' (+'+euro(p)+')</b><small>'+rest+'</small></button>';});
+    h+='<button type="button" class="tf-pop-opt" data-opt="zurueck" style="text-align:center"><b>‹ Zurück zu den Optionen</b></button>';
+    opts.innerHTML=h;
+  }
+  function zu(){if(pop){pop.hidden=true;}}
+  function auf(){lade();bauen();var inp=pop.querySelector('input');var pp=pickupPlz();if(pp&&pp.value&&!inp.value){inp.value=pp.value;}pop.hidden=false;pruefen();setTimeout(function(){inp.focus();},50);}
+  function pruefen(){
+    var inp=pop.querySelector('input'),msg=pop.querySelector('.tf-pop-msg'),opts=pop.querySelector('.tf-pop-opts'),go=pop.querySelector('.tf-pop-go');
+    var v=inp.value.replace(/\D/g,'');if(v!==inp.value){inp.value=v;}
+    msg.className='tf-pop-msg';msg.textContent='';opts.className='tf-pop-opts';opts.innerHTML='';go.hidden=true;
+    if(v.length<5){return;}
+    if(document.activeElement===inp){inp.blur();}
+    var n=parseInt(v,10);
+    if(!imGebiet(n)){msg.className='tf-pop-msg nein';msg.innerHTML='Leider liegt '+v+' außerhalb unseres Abholgebiets.<br><a href="https://wa.me/491725172253" target="_blank" rel="noopener">Fragen Sie uns gern per WhatsApp</a>';return;}
+    var pp=pickupPlz();if(pp&&pp.value!==v){pp.value=v;pp.dispatchEvent(new Event('input',{bubbles:true}));pp.dispatchEvent(new Event('change',{bubbles:true}));}
+    var min=minFuer(n),s=summen();
+    if(s.sub>=min||ausgleich){msg.textContent='✓ Super, wir holen bei Ihnen ab!';go.hidden=false;return;}
+    var diff=min-s.sub;
+    msg.innerHTML='✓ Wir holen bei Ihnen ab.<br>Der Mindestbestellwert für Ihre PLZ beträgt <b>'+euro(min)+'</b>. Ihnen fehlen noch <b>'+euro(diff)+'</b>.';
+    var h='',hand=s.autoDa&&s.hand>=min;
+    if(hand){h+='<button type="button" class="tf-pop-opt" data-opt="hand"><b><span class="tf-pop-l">A</span>Auf Handwäsche wechseln</b><small>Neuer Preis: '+euro(s.hand)+'</small></button>';}
+    h+='<button type="button" class="tf-pop-opt" data-opt="mehr"><b><span class="tf-pop-l">'+(hand?'B':'A')+'</span>Weiteren Teppich hinzufügen</b><small>Mehrere Teppiche zusammen reinigen lassen</small></button>';
+    var buch='ABCDE', k=hand?2:1;
+    var pp2=paketPreis('kids'), pp3=paketPreis('pets'), pz=Math.max(pp2,pp3);
+    if(pz>0){var neuP=s.sub+pz; var zeile=neuP<min?euro(neuP)+' + '+euro(min-neuP)+' Ausgleich = '+euro(min):'Neuer Preis: '+euro(neuP)+' – Mindestbestellwert erreicht';
+      h+='<div class="tf-pop-opt tf-pop-pkg"><b><span class="tf-pop-l">'+buch[k++]+'</span>Zusatzpaket dazubuchen (+'+euro(pz)+')</b><small>'+zeile+'</small><span class="tf-pop-pkg-btns">'+(pp2>0?'<button type="button" data-opt="pkg:kids">👶 Kleinkinderpaket</button>':'')+(pp3>0?'<button type="button" data-opt="pkg:pets">🐶 Haustierpaket</button>':'')+'</span></div>';}
+    h+='<button type="button" class="tf-pop-opt" data-opt="diff"><b><span class="tf-pop-l">'+buch[k]+'</span>Differenz von '+euro(diff)+' übernehmen</b><small>Gesamtpreis: '+euro(min)+'</small></button>';
+    letzteMin=min; letzteSub=s.sub;
+    opts.innerHTML=h;opts.className='tf-pop-opts an';
+  }
+  function weiter(){zu();var f=form();var b=f&&f.querySelector('.tf-panel[data-panel="1"] .tf-actions [data-next]');if(b){durch=true;b.click();durch=false;}}
+  document.addEventListener('click',function(e){
+    if(durch){return;}
+    var b=e.target.closest&&e.target.closest('.tf-form:not(.tf-compact) .tf-panel[data-panel="1"] .tf-actions [data-next]');if(!b){return;}
+    var f=form();var unfertig=[].some.call(f.querySelectorAll('.tf-carpet'),function(c){return !c.querySelector('[data-type]:checked')||!(parseFloat(c.querySelector('[data-width]').value)>0)||!(parseFloat(c.querySelector('[data-length]').value)>0);});
+    if(unfertig){return;}
+    e.preventDefault();e.stopImmediatePropagation();auf();
+  },true);
+  function haken(){if(!ausgleich){return;}var a=document.querySelector('#tf-accept-min');var box=document.querySelector('#tf-min-order');if(a&&box&&!box.hidden&&!a.checked){a.click();}}
+  function beobachten(){new MutationObserver(haken).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class']});}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',beobachten);}else{beobachten();}
+})();
+</script>
+<script>/* Pop-up starr (Cem 11.12.2026) */
+(function(){var y=0,an=false,panel0='';
+function sync(){var p=document.querySelector('.tf-pop');var offen=!!(p&&!p.hidden);var b=document.body;
+if(offen&&!an){an=true;y=window.pageYOffset;var ap0=document.querySelector('#tf-form .tf-panel.is-active');panel0=ap0?ap0.getAttribute('data-panel'):'';document.documentElement.classList.add('tf-pop-lock');b.classList.add('tf-pop-lock-b');b.style.top=(-y)+'px';}
+else if(!offen&&an){an=false;document.documentElement.classList.remove('tf-pop-lock');b.classList.remove('tf-pop-lock-b');b.style.top='';var fm=document.getElementById('tf-form');var ap=document.querySelector('#tf-form .tf-panel.is-active');var np=ap?ap.getAttribute('data-panel'):'';window.scrollTo({top:y,left:0,behavior:'instant'});if(fm&&np!==panel0){setTimeout(function(){window.scrollTo({top:fm.getBoundingClientRect().top+window.pageYOffset-60,left:0,behavior:'instant'});},80);}}}
+function start(){sync();new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+document.addEventListener('touchmove',function(e){if(!an){return;}var box=e.target.closest&&e.target.closest('.tf-pop-box');if(!box||box.scrollHeight<=box.clientHeight+1){e.preventDefault();}},{passive:false});}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
+</script>
+<script>/* Zurück-Leiste Kasse (Cem 11.12.2026) */
+(function(){function start(){var b=document.body;if(!b.classList.contains('woocommerce-checkout')||b.classList.contains('woocommerce-order-received')||document.querySelector('.tf-zurueck-leiste')){return;}
+b.classList.add('tf-kasse');var l=document.createElement('div');l.className='tf-zurueck-leiste';l.innerHTML='<button type="button">‹ Zurück</button><span>Kasse · Bezahlen</span>';
+l.querySelector('button').addEventListener('click',function(){var r=document.referrer||'';if(r.indexOf(location.host)>-1&&history.length>1){history.back();}else{location.href='/teppichreinigung-buchen/';}});
+b.insertBefore(l,b.firstChild);}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
+</script>
+<script>/* Rechnungsadresse = Abholadresse (Cem 11.12.2026) */
+(function(){var KEY='tfRechnungGleich';
+function buchung(){var t=document.querySelector('.tf-form .tf-delivery-toggle');if(!t||document.getElementById('tf-rechnung-gleich')){return;}
+var l=document.createElement('label');l.className='tf-check tf-rechnung-toggle';l.innerHTML='<input type="checkbox" id="tf-rechnung-gleich"> <span>Rechnungsadresse ist gleich Abholadresse</span>';
+t.parentNode.insertBefore(l,t);var cb=l.querySelector('input');var s=null;try{s=sessionStorage.getItem(KEY);}catch(e){}cb.checked=(s!=='0');
+function merk(){try{sessionStorage.setItem(KEY,cb.checked?'1':'0');}catch(e){}}merk();cb.addEventListener('change',merk);}
+function kasse(){var b=document.body;if(!b.classList.contains('woocommerce-checkout')||b.classList.contains('woocommerce-order-received')){return;}
+var s=null;try{s=sessionStorage.getItem(KEY);}catch(e){}if(s==='0'){return;}
+var bf=document.querySelector('.woocommerce-billing-fields');if(!bf){return;}
+var req=[].slice.call(bf.querySelectorAll('.validate-required input, .validate-required select'));
+if(!req.length||req.some(function(i){return !String(i.value||'').trim();})){return;}
+function w(n){var i=document.getElementById(n);return i?String(i.value||'').trim():'';}
+var box=document.createElement('div');box.className='tf-rechnung-info';
+box.innerHTML='<b>Rechnungsadresse = Abholadresse</b>'+[w('billing_first_name')+' '+w('billing_last_name'),w('billing_address_1'),w('billing_postcode')+' '+w('billing_city')].join(', ').replace(/[<>]/g,'')+'<br><a role="button" tabindex="0">Andere Rechnungsadresse eingeben</a>';
+bf.insertBefore(box,bf.firstChild);b.classList.add('tf-rechnung-gleich');
+function auf(){b.classList.remove('tf-rechnung-gleich');try{sessionStorage.setItem(KEY,'0');}catch(e){}}
+box.querySelector('a').addEventListener('click',auf);
+if(window.jQuery){jQuery(document.body).on('checkout_error',function(){b.classList.remove('tf-rechnung-gleich');});}}
+function start(){buchung();kasse();}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
+</script>
+<script>/* Kasse: Gesamtbetrag oben (Cem 12.12.2026) */
+(function(){function setz(){var b=document.body;if(!b.classList.contains('woocommerce-checkout')||b.classList.contains('woocommerce-order-received')){return;}
+var t=document.querySelector('.woocommerce-checkout-review-order-table .order-total .woocommerce-Price-amount');if(!t){return;}
+var box=document.querySelector('.tf-kasse-summe');
+if(!box){var form=document.querySelector('form.checkout');var ziel=document.getElementById('customer_details')||(form&&form.firstElementChild);if(!ziel){return;}box=document.createElement('div');box.className='tf-kasse-summe';box.innerHTML='<span>Gesamtbetrag<small>inkl. MwSt.</small></span><strong></strong>';ziel.parentNode.insertBefore(box,ziel);}
+box.querySelector('strong').textContent=t.textContent.trim();}
+function start(){setz();if(window.jQuery){jQuery(document.body).on('updated_checkout',setz);}}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
+</script>
+<script>/* Buchungsseite Footer aufklappbar (Cem 12.12.2026) */
+(function(){function start(){if(!document.body.classList.contains('page-id-391')&&!document.body.classList.contains('page-id-16')){return;}var box=document.querySelector('.elementor-location-footer .elementor-element-e791ac8');var h=box&&box.querySelector('.elementor-element-47c524a .elementor-heading-title');if(!h){return;}
+h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');
+function tog(){var o=box.classList.toggle('tf-ft-offen');h.setAttribute('aria-expanded',o?'true':'false');}
+h.addEventListener('click',tog);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
+</script>
+<script>/* Kasse: Rechnungsadresse in Zusammenfassung (Cem 12.12.2026) */
+(function(){function zeile(){if(!document.body.classList.contains('tf-rechnung-gleich')){return;}var t=document.querySelector('.woocommerce-checkout-review-order-table');if(!t||t.querySelector('.tf-rechnung-row')){return;}var tb=t.querySelector('tbody');if(!tb){return;}
+function w(n){var i=document.getElementById(n);return i?String(i.value||'').trim().replace(/[<>]/g,''):'';}
+var tr=document.createElement('tr');tr.className='tf-rechnung-row';tr.innerHTML='<td colspan="2"><small>Rechnungsadresse = Abholadresse</small>'+w('billing_first_name')+' '+w('billing_last_name')+', '+w('billing_address_1')+', '+w('billing_postcode')+' '+w('billing_city')+'<br><a role="button" tabindex="0">Andere Rechnungsadresse eingeben</a></td>';
+tb.insertBefore(tr,tb.firstChild);tr.querySelector('a').addEventListener('click',function(){var a=document.querySelector('.tf-rechnung-info a');if(a){a.click();}else{document.body.classList.remove('tf-rechnung-gleich');}var bf=document.querySelector('.woocommerce-billing-fields');if(bf){setTimeout(function(){window.scrollTo({top:bf.getBoundingClientRect().top+window.pageYOffset-90,behavior:'smooth'});},50);}});}
+function start(){setTimeout(zeile,0);if(window.jQuery){jQuery(document.body).on('updated_checkout',zeile);}}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
+</script>
+<script>/* Kasse: Positionen je Teppich (Cem 12.12.2026) */
+(function(){function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function zahl(s){var x=String(s).replace(/[^0-9,]/g,'').replace(',','.');return parseFloat(x)||0;}
+function euro(n){return n.toFixed(2).replace('.',',')+'\u00a0€';}
+function pos(){var rows=document.querySelectorAll('.woocommerce-checkout-review-order-table tr.cart_item');for(var r=0;r<rows.length;r++){var tr=rows[r];if(tr.querySelector('.tf-pos')){continue;}var dl=tr.querySelector('dl.variation');if(!dl){continue;}
+var dts=dl.querySelectorAll('dt'),dds=dl.querySelectorAll('dd'),items=[];
+for(var i=0;i<dts.length;i++){var k=dts[i].textContent.replace(':','').trim(),val=(dds[i]?dds[i].textContent:'').trim();var m=k.match(/^Teppich\s+(\d+)/);if(m){var p=val.split(' · ');items.push({n:m[1],art:p[0]||'',mass:p[1]||'',preis:p[2]||'',extra:p.slice(3)});}}
+if(!items.length){continue;}
+var td=tr.querySelector('td.product-name'),tt=tr.querySelector('td.product-total');if(!td||!tt){continue;}
+var total=zahl(tt.textContent),sum=0,h='';
+for(var j=0;j<items.length;j++){var it=items[j];var mm=it.mass.match(/(\d+)\s*×\s*(\d+)/);var mass=mm?mm[1]+' cm × '+mm[2]+' cm':it.mass;var extra=it.extra.join(' + ').replace(/,\s*/g,' + ');sum+=zahl(it.preis);
+h+='<div class="tf-pos-row"><div><b>Pos. '+esc(it.n)+'</b><span>'+esc(mass)+'</span>'+'<small>'+esc(it.art)+(extra?' + '+esc(extra):'')+'</small></div><span>'+esc(it.preis)+'</span></div>';}
+if(total-sum>0.009){h+='<div class="tf-pos-row tf-pos-ausgleich"><div>Ausgleich Mindestbestellwert</div><span>'+euro(total-sum)+'</span></div>';}
+var box=document.createElement('div');box.className='tf-pos';box.innerHTML=h;td.appendChild(box);td.setAttribute('colspan','2');tt.style.display='none';tr.classList.add('tf-pos-on');}}
+function start(){pos();if(window.jQuery){jQuery(document.body).on('updated_checkout',pos);}}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
+</script>
+<script>/* Kasse Briefbogen (Cem 12.12.2026) */
+(function(){function heute(){var d=new Date();function z(n){return (n<10?'0':'')+n;}return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear();}
+function zahl(s){return parseFloat(String(s).replace(/[^0-9,]/g,'').replace(',','.'))||0;}
+function euro(n){return n.toFixed(2).replace('.',',')+'\u00a0€';}
+function beleg(){var t=document.querySelector('.woocommerce-checkout-review-order-table');if(!t){return;}t.classList.add('tf-beleg');var tb=t.querySelector('tbody'),tf=t.querySelector('tfoot');
+if(tb&&!t.querySelector('.tf-beleg-kopf')){var lg=document.querySelector('.elementor-location-header img');var tr=document.createElement('tr');tr.className='tf-beleg-kopf';tr.innerHTML='<td colspan="2"><div class="tf-beleg-top">'+(lg?'<img src="'+lg.currentSrc.replace(/"/g,'')+'" alt="Teppich-Fee">':'<b>Teppich-Fee</b>')+'<div class="tf-beleg-titel"><b>Bestellübersicht</b>'+heute()+'</div></div></td>';tb.insertBefore(tr,tb.firstChild);}
+var ra=t.querySelector('tr.tf-rechnung-row td');if(ra&&!ra.querySelector('.tf-adr')){var sm=ra.querySelector('small'),a=ra.querySelector('a');if(sm){sm.textContent='Teppich-Fee · Teppichreinigung · Kelkheim (Taunus)';}var txt='';for(var i=0;i<ra.childNodes.length;i++){var n=ra.childNodes[i];if(n.nodeType===3){txt+=n.textContent;}}var parts=txt.split(',').map(function(s){return s.trim();}).filter(Boolean);var sp=document.createElement('span');sp.className='tf-adr';sp.textContent='';parts.forEach(function(p,ix){if(ix){sp.appendChild(document.createElement('br'));}sp.appendChild(document.createTextNode(p));});
+for(var j=ra.childNodes.length-1;j>=0;j--){var c=ra.childNodes[j];if(c.nodeType===3||c.nodeName==='BR'){ra.removeChild(c);}}ra.insertBefore(sp,a||null);if(a){ra.insertBefore(document.createElement('br'),a);}}
+var pos=t.querySelector('.tf-pos');if(pos&&!pos.querySelector('.tf-pos-kopf')){var k=document.createElement('div');k.className='tf-pos-kopf';k.innerHTML='<span>Leistung</span><span>Betrag</span>';pos.insertBefore(k,pos.firstChild);}
+if(tf&&!tf.querySelector('.tf-summe')){var tot=tf.querySelector('tr.order-total'),tax=tf.querySelector('tr.order-tax');if(tot){var g=zahl((tot.querySelector('td .woocommerce-Price-amount')||tot).textContent);var m=tax?zahl((tax.querySelector('td .woocommerce-Price-amount')||tax.querySelector('td')).textContent):0;var lab=tax?tax.querySelector('th').textContent.replace(/^inkl\.?\s*/i,'').trim():'MwSt.';
+var r1=document.createElement('tr');r1.className='tf-summe tf-erste';r1.innerHTML='<th>Nettobetrag</th><td>'+euro(g-m)+'</td>';var r2=document.createElement('tr');r2.className='tf-summe';r2.innerHTML='<th>zzgl. '+lab.replace(/</g,'')+'</th><td>'+euro(m)+'</td>';tf.insertBefore(r1,tot);tf.insertBefore(r2,tot);}}}
+function start(){setTimeout(beleg,30);if(window.jQuery){jQuery(document.body).on('updated_checkout',function(){setTimeout(beleg,30);});}}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
+</script>
+<script>/* Kasse Zahlungsarten-Kacheln (Cem 12.12.2026) */
+(function(){var M={"mollie_wc_gateway_paypal":"<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#10214E\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7.5A2.5 2.5 0 0 1 5.5 5H18v3\"/><path d=\"M3 7.5V17a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5.5A2.5 2.5 0 0 1 3 7.5z\"/><circle cx=\"16\" cy=\"13.5\" r=\"1.2\"/></svg>","cod":"<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#10214E\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"></rect><circle cx=\"12\" cy=\"12\" r=\"2.6\"></circle><path d=\"M6 9.5v5M18 9.5v5\"></path></svg>","mollie_wc_gateway_banktransfer":"<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#10214E\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10 12 4l9 6\"></path><path d=\"M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18\"></path></svg>","mollie_wc_gateway_creditcard":"<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#10214E\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"></rect><path d=\"M2 10h20M6 15h4\"></path></svg>","mollie_wc_gateway_klarna":"<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#10214E\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2\"></path></svg>","invoice":"<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#10214E\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h10\"></path></svg>","mollie_wc_gateway_applepay":"<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"#10214E\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2.5\"></rect><path d=\"M10.5 18.5h3\"></path></svg>"};
+function bau(){var ul=document.querySelector('#payment ul.wc_payment_methods');if(!ul){return;}var lis=ul.querySelectorAll('li.wc_payment_method');
+for(var i=0;i<lis.length;i++){(function(li){var inp=li.querySelector('input.input-radio'),lab=li.querySelector(':scope > label');if(!inp||!lab){return;}
+if(!lab.querySelector('.tf-pay-ico')&&M[inp.value]){var sp=document.createElement('span');sp.className='tf-pay-ico';sp.innerHTML=M[inp.value];lab.insertBefore(sp,lab.firstChild);}
+if(!li.dataset.tfKlick){li.dataset.tfKlick='1';li.addEventListener('click',function(e){if(e.target===inp||e.target.closest('label')){return;}inp.click();});}})(lis[i]);}
+var info=ul.parentNode.querySelector('.tf-pay-info');if(!info){info=document.createElement('div');info.className='tf-pay-info';ul.parentNode.insertBefore(info,ul.nextSibling);}
+var on=ul.querySelector('input.input-radio:checked');var box=on?on.closest('li').querySelector('.payment_box'):null;var txt=(box&&!box.querySelector('.mollie-components'))?box.textContent.replace(/\s+/g,' ').trim():'';info.textContent=txt;info.style.display=txt?'':'none';}
+function start(){bau();if(window.jQuery){jQuery(document.body).on('updated_checkout payment_method_selected',function(){setTimeout(bau,0);});}document.addEventListener('change',function(e){if(e.target&&e.target.name==='payment_method'){setTimeout(bau,0);}});}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
+</script>
+<script>/* Kasse: nach Zahlungswahl zur Zusammenfassung springen (Cem 12.12.2026) */
+(function(){var klick=0;
+document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('#payment li.wc_payment_method')){klick=Date.now();}},true);
+document.addEventListener('change',function(e){if(!e.target||e.target.name!=='payment_method'||Date.now()-klick>1500){return;}if(e.target.value==='mollie_wc_gateway_creditcard'){return;}
+setTimeout(function(){var z=document.querySelector('.e-checkout__order_review-2')||document.getElementById('order_review_heading');if(!z){return;}var h=document.querySelector('.elementor-location-header');var off=(h&&getComputedStyle(h).position==='fixed')?h.offsetHeight+8:12;var oben=z.getBoundingClientRect().top+window.pageYOffset-off;var k=document.getElementById('place_order');var ziel=oben;if(k){var unten=k.getBoundingClientRect().bottom+window.pageYOffset-window.innerHeight+14;if(unten>oben){ziel=unten;}}window.scrollTo({top:ziel,behavior:'smooth'});},250);});})();
+</script>
+<script>/* Klapp-Ueberschriften: (optional) in span.tf-opt (Cem 12.12.2026) */
+(function(){function opt(){document.querySelectorAll('.tf-klapp > .tf-label').forEach(function(l){if(l.querySelector('.tf-opt'))return;var w=document.createTreeWalker(l,NodeFilter.SHOW_TEXT);var n;while((n=w.nextNode())){var i=n.nodeValue.indexOf('(optional)');if(i>-1){var r=n.splitText(i);r.splitText(10);var s=document.createElement('span');s.className='tf-opt';r.parentNode.replaceChild(s,r);s.textContent=' (optional)';n.nodeValue=n.nodeValue.replace(/\s+$/,'');break;}}});}
+function start(){opt();var c=document.querySelector('.tf-carpets');if(c)new MutationObserver(function(){setTimeout(opt,50);}).observe(c,{childList:true});setTimeout(opt,600);setTimeout(opt,1500);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();</script>
+<script>/* Unsicher-Box: Telefonnummer-Knopf heisst "Anrufen" (Cem 12.12.2026) */
+(function(){function anruf(){document.querySelectorAll('.tf-info-unsure a.tf-contact-btn[href^="tel:"]').forEach(function(a){if(a.dataset.tfAnruf)return;a.dataset.tfAnruf='1';a.innerHTML='<span aria-hidden="true">📞</span> Anrufen';});}
+function start(){anruf();var c=document.querySelector('.tf-carpets');if(c)new MutationObserver(function(){setTimeout(anruf,50);}).observe(c,{childList:true});setTimeout(anruf,800);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();</script>
+<script>/* Hybrid „Teppich-Fee entscheidet“ (Cem 12.12.2026) */
+(function(){
+function hatFee(){document.body.classList.toggle('tf-hat-fee',!!document.querySelector('.tf-form:not(.tf-compact) [data-carpet][data-tf-fee="1"]'));}
+function setFee(node,on){if(on){node.dataset.tfFee='1';node.classList.add('tf-fee');var r=node.querySelector('input[data-type][value="auto"]');if(r){window.tfFeeSetzt=true;try{if(!r.checked){r.click();}else{r.dispatchEvent(new Event('change',{bubbles:true}));}}finally{window.tfFeeSetzt=false;}}}else{delete node.dataset.tfFee;node.classList.remove('tf-fee');}hatFee();}
+function einbauen(){document.querySelectorAll('.tf-form:not(.tf-compact) [data-carpet]').forEach(function(node){
+var inf=node.querySelector('.tf-info-unsure');if(inf&&!inf.querySelector('.tf-fee-btn')){var b=document.createElement('button');b.type='button';b.className='tf-fee-btn';b.textContent='Teppich-Fee soll entscheiden';var p=document.createElement('p');p.className='tf-fee-txt';p.textContent='Wir prüfen Ihren Teppich und wählen die passende Reinigung. Vorläufig 8 € pro m², der Endpreis steht nach der Prüfung fest. Ist Handwäsche nötig, rufen wir Sie vorher an.';var o=document.createElement('p');o.className='tf-fee-oder';o.textContent='oder fragen Sie uns direkt:';inf.insertBefore(o,inf.firstChild);inf.insertBefore(p,o);inf.insertBefore(b,p);}
+var tc=node.querySelector('.tf-type-cards');if(tc&&!node.querySelector('.tf-fee-badge')){var g=document.createElement('div');g.className='tf-fee-badge';g.innerHTML='<strong>✓ Teppich-Fee entscheidet</strong><span>Vorläufig 8 € pro m², Endpreis nach Prüfung</span><button type="button" class="tf-fee-aendern">Doch selbst wählen</button>';tc.parentNode.insertBefore(g,tc);}
+if(node.dataset.tfFee==='1')node.classList.add('tf-fee');else node.classList.remove('tf-fee');});hatFee();}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tf-fee-btn');if(b){e.preventDefault();var n=b.closest('[data-carpet]');if(n)setFee(n,true);return;}var a=e.target.closest&&e.target.closest('.tf-fee-aendern');if(a){e.preventDefault();var n2=a.closest('[data-carpet]');if(n2)setFee(n2,false);}},true);
+document.addEventListener('change',function(e){if(window.tfFeeSetzt)return;var t=e.target;if(t&&t.matches&&t.matches('input[data-type]')){var n=t.closest('[data-carpet]');if(n&&n.dataset.tfFee==='1')setFee(n,false);}},true);
+function start(){einbauen();var c=document.querySelector('.tf-form:not(.tf-compact) .tf-carpets');if(c)new MutationObserver(function(){setTimeout(einbauen,60);}).observe(c,{childList:true});setTimeout(einbauen,800);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();</script>
+<script>/* Hinweis nach ?tf_intern=0/1 (Cem 12.12.2026) */
+(function(){var m=/[?&]tf_intern=([01])/.exec(location.search);if(!m)return;document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent=m[1]==='1'?'✓ Messung für dieses Gerät aus':'Messung für dieses Gerät wieder an';d.style.cssText='position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:1000000;background:#10214E;color:#fff;padding:12px 18px;border-radius:10px;font:600 15px/1.3 sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';document.body.appendChild(d);setTimeout(function(){d.remove();},4000);});})();</script>
+<script>/* Hybrid Kasse: vorlaeufiger Preis (Cem 12.12.2026) */
+(function(){var TXT='Preis wird nach Prüfung berechnet: Bei „Teppich-Fee entscheidet“ ist der Betrag vorläufig (Maschinenreinigung, 8 € pro m²). Ist Handwäsche nötig, rufen wir Sie vorher an. Sie zahlen erst nach der Prüfung.';
+function lauf(){if(!document.body||!document.body.classList.contains('woocommerce-checkout'))return;var fee=false;document.querySelectorAll('.tf-pos-row').forEach(function(r){var s=r.querySelector('small');var f=!!(s&&/Teppich-Fee entscheidet/.test(s.textContent));r.classList.toggle('tf-pos-fee',f);if(f)fee=true;});if(!fee){document.querySelectorAll('dl.variation').forEach(function(x){if(/Teppich-Fee entscheidet/.test(x.textContent))fee=true;});}
+document.body.classList.toggle('tf-kasse-fee',fee);var sp=document.querySelector('.tf-kasse-summe > span');if(sp&&sp.firstChild&&sp.firstChild.nodeType===3){if(fee&&!sp.dataset.tfAlt){sp.dataset.tfAlt=sp.firstChild.nodeValue;}sp.firstChild.nodeValue=fee?'Vorläufiger Betrag':(sp.dataset.tfAlt||sp.firstChild.nodeValue);}
+var tot=document.querySelector('.woocommerce-checkout-review-order-table tr.order-total');if(tot){var th=tot.querySelector('th');if(th)th.textContent=fee?'Gesamtsumme (vorläufig)':'Gesamtsumme';var h=tot.parentNode.querySelector('tr.tf-fee-hinweis');if(fee&&!h){h=document.createElement('tr');h.className='tf-fee-hinweis';h.innerHTML='<td colspan="2"></td>';h.firstChild.textContent=TXT;tot.parentNode.insertBefore(h,tot.nextSibling);}if(!fee&&h)h.remove();}}
+function plan(){setTimeout(lauf,80);setTimeout(lauf,400);}
+document.addEventListener('DOMContentLoaded',function(){plan();if(window.jQuery)jQuery(document.body).on('updated_checkout',plan);});})();</script>
