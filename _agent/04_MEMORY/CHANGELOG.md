@@ -43,3 +43,4 @@
 - 12.12.2026: 1_WEBDESIGN + website/ – Vertrauenszeile Buchungsseite (Snippet 4145).
 - 12.12.2026: 1_WEBDESIGN – Schritt 3 übersprungen (Snippet 4145).
 - 12.12.2026: 1_WEBDESIGN alten Rechner-Eintrag als überholt markiert (Stand 1.0.15).
+- 12.12.2026: EDITORIAL – Regel Keywords in Texten.
