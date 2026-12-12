@@ -446,6 +446,11 @@ body.tf-weiter-leiste.tf-preis-unvollstaendig .tf-pricebar.is-on{display:none !i
 .tf-form:not(.tf-compact) .tf-size-row input:invalid:not(:placeholder-shown){border-color:#d63638 !important;background:#fff5f5 !important}
 .tf-form:not(.tf-compact) .tf-size-row label:has(input:invalid:not(:placeholder-shown)) small{color:#d63638 !important;font-weight:700}
 .tf-compact .tf-fee-btn,.tf-compact .tf-fee-txt,.tf-compact .tf-fee-oder{display:none !important}
+
+/* Leiste Gesamt/Weiter auch in Schritt 2 am Handy (Cem 12.12.2026) */
+@media (max-width:767px){body.tf-weiter-leiste .tf-pricebar.tf-on2{display:flex !important;align-items:stretch !important;padding:0 !important;min-height:58px !important;cursor:pointer}
+body.tf-schritt-2:has(.tf-pricebar.tf-on2) .tf-form:not(.tf-compact) .tf-panel[data-panel="2"] .tf-actions [data-next]{display:none !important}
+body.tf-schritt-2:has(.tf-pricebar.tf-on2) .tf-form:not(.tf-compact){padding-bottom:70px}}
 </style>
 <script>
 /* "Unsicher, welche Reinigung passt?": gewaehlte Reinigungsart wird abgewaehlt; Wahl einer Art schliesst den Unsicher-Hinweis (Cem 11.12.2026) */
@@ -841,3 +846,8 @@ if(t.closest('.tf-fee-btn')&&!t.closest('.tf-compact')){ev('teppichfee_entscheid
 var b=t.closest('button');if(!b)return;var p=popup(b);if(!p)return;var tx=(b.innerText||'').trim();var oe=t.closest('[data-opt]');var MO={hand:'Handwaesche',mehr:'Weiterer Teppich',diff:'Differenz'};if(oe){var ok=oe.dataset.opt;var nm=MO[ok]||(ok.indexOf('pkg:')===0?'Zusatzpaket':'');if(nm){ev('mindestwert_option',{option:nm});}}},true);
 document.addEventListener('input',function(e){var i=e.target;if(!i||i.tagName!=='INPUT')return;var p=popup(i);if(!p)return;setTimeout(function(){var v=String(i.value||'').replace(/\D/g,'');if(v.length===5&&p.innerText.indexOf('außerhalb')>-1&&!plzGemeldet[v]){plzGemeldet[v]=1;ev('plz_ausserhalb',{plz_bereich:v.slice(0,3)});}},400);},true);
 })();</script>
+<script>/* Leiste Gesamt/Weiter auch in Schritt 2 am Handy (Cem 12.12.2026) */
+(function(){function upd(){var pb=document.querySelector('.tf-pricebar');if(!pb){return;}var mb=document.querySelector('.tf-bar');var f=document.querySelector('.tf-form:not(.tf-compact)');var p2=f&&f.querySelector('.tf-panel[data-panel="2"].is-active');var show=!!(p2&&mb&&mb.offsetHeight>0&&window.innerWidth<=767);if(show){var r=mb.getBoundingClientRect();pb.style.bottom=(window.innerHeight-r.top+6)+'px';pb.style.left=r.left+'px';pb.style.width=r.width+'px';}pb.classList.toggle('tf-on2',show);}
+function start(){upd();new MutationObserver(upd).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
+</script>
