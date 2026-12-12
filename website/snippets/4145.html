@@ -1,0 +1,26 @@
+<!-- Vertrauenszeile Buchungsseite (Cem Ok 12.12.2026) – Elementor Individueller Code, Body-Ende, läuft nur auf /teppichreinigung-buchen/ -->
+<style>
+#tf-trust{background:#f4f6fa;border:1px solid #e3e6ee;border-radius:12px;padding:8px 10px;margin:0 auto 10px;max-width:720px;box-sizing:border-box;text-align:center;color:#10214E;font-size:13px;line-height:1.45}
+#tf-trust .tft-1{font-weight:600;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px}
+#tf-trust .tft-1 span{white-space:nowrap}
+#tf-trust .tft-s{color:#F3B740}
+#tf-trust .tft-2{color:#3b4766;font-size:12.5px;margin-top:2px}
+@media (min-width:768px){#tf-trust{font-size:14px;padding:10px 14px}#tf-trust .tft-2{font-size:13.5px}}
+</style>
+<script>
+(function(){
+  if (!/^\/teppichreinigung-buchen\/?$/.test(location.pathname)) return;
+  function init(){
+    var form = document.querySelector('#tf-form');
+    if (!form || document.getElementById('tf-trust')) return;
+    var t = document.createElement('div');
+    t.id = 'tf-trust';
+    t.innerHTML = '<div class="tft-1"><span><span class="tft-s">★</span> 5,0 bei Google</span><span>✓ Kostenlose Abholung &amp; Lieferung</span><span>✓ Zurück in 3–5 Werktagen</span></div>'
+      + '<div class="tft-2">Abholung zu Ihrem Wunschtermin – den Termin stimmen wir nach der Buchung telefonisch mit Ihnen ab.</div>';
+    form.parentElement.insertBefore(t, form);
+    var ta = form.querySelector('textarea');
+    if (ta) ta.placeholder = 'z. B. Wunschtag oder Uhrzeit für die Abholung, Klingelname …';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
