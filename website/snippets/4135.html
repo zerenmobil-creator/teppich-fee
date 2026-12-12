@@ -642,10 +642,10 @@ document.addEventListener('click',function(e){
     pop.querySelector('.tf-pop-opts').addEventListener('click',function(e){var o=e.target.closest('[data-opt]');if(!o){return;}var k=o.dataset.opt;
       if(k==='hand'){form().querySelectorAll('.tf-carpet [data-type][value="hand"]').forEach(function(r){var cc=r.closest('.tf-carpet');if(!r.checked&&!(cc&&cc.dataset.tfFee==='1')){r.click();}});zu();setTimeout(weiter,250);}
       if(k==='mehr'){zu();var a=form().querySelector('#tf-add-carpet');if(a){a.click();}}
-      if(k==='diff'){ausgleich=true;zu();weiter();}
+      if(k==='diff'){ausgleich=true;window.tfAusgleichMin=letzteMin;zu();weiter();}
       if(k==='pakete'){paketListe();}
       if(k==='zurueck'){pruefen();}
-      if(k.indexOf('pkg:')===0){var art=k.slice(4),neu=letzteSub+paketPreis(art);form().querySelectorAll('.tf-carpet [data-pkg][value="'+art+'"]').forEach(function(x){if(!x.checked){x.click();}});if(neu<letzteMin){ausgleich=true;}zu();setTimeout(weiter,250);}
+      if(k.indexOf('pkg:')===0){var art=k.slice(4),neu=letzteSub+paketPreis(art);form().querySelectorAll('.tf-carpet [data-pkg][value="'+art+'"]').forEach(function(x){if(!x.checked){x.click();}});if(neu<letzteMin){ausgleich=true;window.tfAusgleichMin=letzteMin;}zu();setTimeout(weiter,250);}
     });
     return pop;
   }
@@ -850,9 +850,13 @@ document.addEventListener('input',function(e){var i=e.target;if(!i||i.tagName!==
 })();</script>
 <script>/* Leiste Gesamt/Weiter am Handy auch in Schritt 2 + 3 (Cem 12.12.2026); Schritt 3: Betrag aus .tf-total, Text Zur Kasse */
 (function(){function upd(){var pb=document.querySelector('.tf-pricebar');if(!pb){return;}var mb=document.querySelector('.tf-bar');var f=document.querySelector('.tf-form:not(.tf-compact)');var ap=f&&f.querySelector('.tf-panel.is-active');var n=ap?ap.getAttribute('data-panel'):'';var show=!!((n==='2'||n==='3')&&mb&&mb.offsetHeight>0&&window.innerWidth<=767);if(show){var r=mb.getBoundingClientRect();pb.style.bottom=(window.innerHeight-r.top+6)+'px';pb.style.left=r.left+'px';pb.style.width=r.width+'px';}pb.classList.toggle('tf-on2',show);pb.classList.toggle('tf-on3',show&&n==='3');
-var nx=pb.querySelector('.tf-bar-next'),st=pb.querySelector('strong');
-if(show&&n==='3'){var tt=ap.querySelector('.tf-total');if(st&&!('tfAlt' in st.dataset)){st.dataset.tfAlt=st.textContent;}if(st&&tt&&st.textContent!==tt.textContent.trim()){st.textContent=tt.textContent.trim();}if(nx&&nx.textContent!=='Zur Kasse'){nx.textContent='Zur Kasse';}}
-else{if(st&&('tfAlt' in st.dataset)){st.textContent=st.dataset.tfAlt;delete st.dataset.tfAlt;}if(nx&&nx.textContent!=='Weiter'){nx.textContent='Weiter';}}}
+var nx=pb.querySelector('.tf-bar-next'),st=pb.querySelector('strong'),target=null;
+if(show&&n==='3'){var tt=ap.querySelector('.tf-total');if(tt){target=tt.textContent.trim();}}
+else if(show&&n==='2'&&window.tfAusgleichMin&&st){var base=('tfAlt' in st.dataset)?st.dataset.tfAlt:st.textContent;var num=parseFloat(String(base).replace(/[^\d,]/g,'').replace(',','.'))||0;if(num<window.tfAusgleichMin){target=window.tfAusgleichMin.toFixed(2).replace('.',',')+' €';}}
+if(target&&st){if(!('tfAlt' in st.dataset)){st.dataset.tfAlt=st.textContent;}if(st.textContent!==target){st.textContent=target;}}
+else if(st&&('tfAlt' in st.dataset)){st.textContent=st.dataset.tfAlt;delete st.dataset.tfAlt;}
+if(nx){var lbl=(show&&n==='3')?'Zur Kasse':'Weiter';if(nx.textContent!==lbl){nx.textContent=lbl;}}
+}
 function start(){upd();new MutationObserver(upd).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});var t=document.querySelector('.tf-panel[data-panel="3"] .tf-total');if(t){new MutationObserver(upd).observe(t,{childList:true,characterData:true,subtree:true});}document.addEventListener('change',function(){setTimeout(upd,50);});window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);}
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);}else{start();}})();
 </script>
