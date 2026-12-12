@@ -1,0 +1,94 @@
+<!-- Rückruf anfordern (Startseite) – Elementor Individueller Code, Body-Ende. Formular-Backend: Elementor-Pro-Formular auf Seite 4143 (Form tfrrf01) -->
+<style>
+#tfrr-bar{margin:14px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#10214E;border-radius:14px;padding:12px 14px 12px 18px;color:#fff;box-shadow:0 4px 14px rgba(16,33,78,.18)}
+#tfrr-bar .tfrr-t{font-size:15px;line-height:1.35}
+#tfrr-bar .tfrr-t strong{font-size:16px;color:#fff}
+.tfrr-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#F3B740;color:#10214E!important;font-weight:700;font-size:16px;border-radius:10px;padding:12px 18px;text-decoration:none!important;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
+.tfrr-btn:hover,.tfrr-btn:focus,.tfrr-btn:active{background:#E5A92F!important;color:#10214E!important;border:0!important}
+#tfrr-box .tfrr-x:hover,#tfrr-box .tfrr-x:focus{background:none!important;color:#10214E!important}
+@media (max-width:600px){#tfrr-bar{flex-direction:column;align-items:stretch;text-align:center;padding:14px}#tfrr-bar .tfrr-btn{width:100%}}
+#tfrr-ov{position:fixed;inset:0;background:rgba(16,33,78,.55);z-index:999999;display:none;align-items:center;justify-content:center;padding:16px}
+#tfrr-ov.is-open{display:flex}
+#tfrr-box{background:#fff;border-radius:16px;max-width:420px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25);position:relative;color:#10214E;font-family:inherit}
+#tfrr-box .tfrr-x{position:absolute;right:14px;top:8px;font-size:26px;line-height:1;background:none;border:0;color:#10214E;cursor:pointer;padding:6px}
+#tfrr-box h2{font-family:lemonde-journal,Georgia,serif;font-size:24px;font-weight:700;margin:0 0 4px;color:#10214E}
+#tfrr-box p.tfrr-sub{font-size:15px;margin:0 0 16px;color:#3b4766}
+#tfrr-box input[type=text],#tfrr-box input[type=tel],#tfrr-box textarea{width:100%;box-sizing:border-box;border:1px solid #e3e6ee;border-radius:10px;padding:12px 14px;font-size:16px;margin:0 0 10px;background:#fff;color:#10214E;font-family:inherit}
+#tfrr-box textarea{height:76px;resize:vertical}
+#tfrr-box label.tfrr-ok{display:flex;gap:8px;font-size:13px;color:#3b4766;margin:4px 0 14px;align-items:flex-start}
+#tfrr-box label.tfrr-ok input{margin-top:3px}
+#tfrr-box .tfrr-btn{width:100%;padding:14px}
+#tfrr-box .tfrr-foot{font-size:13px;text-align:center;margin-top:10px;color:#3b4766}
+#tfrr-box .tfrr-err{color:#b42318;font-size:14px;margin:0 0 10px;display:none}
+#tfrr-box .tfrr-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+</style>
+<script>
+(function(){
+  if (location.pathname !== '/') return;
+  function ev(n,p){ if (typeof gtag === 'function') gtag('event', n, p || {}); }
+  function init(){
+    var form = document.querySelector('#tf-form');
+    if (!form || document.getElementById('tfrr-bar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'tfrr-bar';
+    bar.innerHTML = '<div class="tfrr-t"><strong>Maße nicht zur Hand?</strong><br>Wir rufen Sie zurück und beraten Sie.</div><a href="#rueckruf" class="tfrr-btn"><span aria-hidden="true">📞</span> Rückruf anfordern</a>';
+    form.parentElement.appendChild(bar);
+    var ov = document.createElement('div');
+    ov.id = 'tfrr-ov';
+    ov.setAttribute('role','dialog');
+    ov.setAttribute('aria-modal','true');
+    ov.setAttribute('aria-labelledby','tfrr-h');
+    ov.innerHTML = '<div id="tfrr-box"><button type="button" class="tfrr-x" aria-label="Schließen">×</button>'
+      + '<div class="tfrr-form"><h2 id="tfrr-h">Rückruf anfordern</h2>'
+      + '<p class="tfrr-sub">Wir rufen Sie zurück, beraten Sie zu Reinigung und Preis und vereinbaren Ihren Wunschtermin für die Abholung.</p>'
+      + '<input type="text" name="name" placeholder="Name *" autocomplete="name">'
+      + '<input type="tel" name="telefon" placeholder="Telefon *" autocomplete="tel">'
+      + '<input type="text" name="plz" placeholder="PLZ *" inputmode="numeric" maxlength="5" autocomplete="postal-code">'
+      + '<textarea name="nachricht" placeholder="Worum geht es? (optional, z. B. Teppichart, ungefähre Größe)"></textarea>'
+      + '<input type="text" name="website" class="tfrr-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+      + '<label class="tfrr-ok"><input type="checkbox" name="ok"> <span>Ich bin einverstanden, dass Teppich-Fee mich zu meiner Anfrage anruft. Hinweise in der <a href="/datenschutzerklaerung/" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label>'
+      + '<div class="tfrr-err"></div>'
+      + '<button type="button" class="tfrr-btn tfrr-send">Rückruf anfordern</button>'
+      + '<div class="tfrr-foot">Mo–Fr 9–17 Uhr · oder direkt anrufen: <a href="tel:+491725172253">0172 517 22 53</a></div></div>'
+      + '<div class="tfrr-done" style="display:none;text-align:center"><h2>Danke!</h2><p class="tfrr-sub">Ihre Anfrage ist angekommen. Wir rufen Sie zurück – Mo–Fr zwischen 9 und 17 Uhr.</p><button type="button" class="tfrr-btn tfrr-close2">Schließen</button></div></div>';
+    document.body.appendChild(ov);
+    var box = ov.querySelector('#tfrr-box'), err = ov.querySelector('.tfrr-err'), send = ov.querySelector('.tfrr-send');
+    function open(e){ if (e) e.preventDefault(); ov.classList.add('is-open'); ev('rueckruf_geoeffnet'); setTimeout(function(){ var i = ov.querySelector('input[name=name]'); if (i) i.focus(); }, 50); }
+    function close(){ ov.classList.remove('is-open'); }
+    bar.querySelector('.tfrr-btn').addEventListener('click', open);
+    ov.querySelector('.tfrr-x').addEventListener('click', close);
+    ov.querySelector('.tfrr-close2').addEventListener('click', close);
+    ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+    function val(n){ var el = box.querySelector('[name=' + n + ']'); return el ? el.value.trim() : ''; }
+    function showErr(t){ err.textContent = t; err.style.display = 'block'; }
+    send.addEventListener('click', function(){
+      err.style.display = 'none';
+      if (!val('name') || !val('telefon') || !/^\d{5}$/.test(val('plz'))) { showErr('Bitte Name, Telefon und eine 5-stellige PLZ angeben.'); return; }
+      if (val('telefon').replace(/\D/g,'').length < 6) { showErr('Bitte eine gültige Telefonnummer angeben.'); return; }
+      if (!box.querySelector('[name=ok]').checked) { showErr('Bitte bestätigen Sie das Einverständnis.'); return; }
+      if (val('website')) return;
+      send.disabled = true; send.textContent = 'Wird gesendet …';
+      var fd = new FormData();
+      fd.append('action','elementor_pro_forms_send_form');
+      fd.append('post_id','4143');
+      fd.append('form_id','tfrrf01');
+      fd.append('referer_title','Startseite (Rückruf-Button)');
+      fd.append('queried_id','4143');
+      fd.append('form_fields[name]', val('name'));
+      fd.append('form_fields[telefon]', val('telefon').replace(/[^0-9+()#*.\-]/g,''));
+      fd.append('form_fields[plz]', val('plz'));
+      fd.append('form_fields[nachricht]', val('nachricht'));
+      fd.append('form_fields[ok]', 'on');
+      fetch('/wp-admin/admin-ajax.php', { method:'POST', body:fd, credentials:'same-origin' })
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if (j && j.success) { box.querySelector('.tfrr-form').style.display = 'none'; box.querySelector('.tfrr-done').style.display = 'block'; ev('rueckruf_angefordert'); }
+          else { throw new Error('fail'); }
+        })
+        .catch(function(){ showErr('Das hat leider nicht geklappt. Bitte rufen Sie uns an: 0172 517 22 53.'); send.disabled = false; send.textContent = 'Rückruf anfordern'; });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>

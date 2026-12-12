@@ -39,3 +39,4 @@
 - 11.12.2026: 2_SEO – Abholservice-Seite 4127 dokumentiert.
 - 11.12.2026: 2_SEO – Ereignis startseite_zur_buchung.
 - 12.12.2026: website/ angelegt (Sicherung Plugin 1.0.15 + Elementor-Snippets); 1_WEBDESIGN Umbau Buchung/Kasse dokumentiert.
+- 12.12.2026: 2_SEO + website/ – Rückruf-Leiste (Snippet 4144, Formular-Seite 4143).
