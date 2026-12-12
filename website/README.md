@@ -12,7 +12,7 @@ Stand: 12.12.2026, 01:45 Uhr, exportiert aus WordPress (live).
   - 4131 – Google-Tag bei Complianz-Statistik
   - 2678 – Google-Tag Marketing (Consent-Update)
   - 4144 – Rückruf-Leiste + Pop-up unter dem Startseiten-Rechner (Body-Ende, läuft nur auf /), sendet an Elementor-Formular tfrrf01 auf Seite 4143
-  - 4145 – Vertrauenszeile über dem Buchungsformular + Platzhalter Anmerkungsfeld „Wunschtag oder Uhrzeit…“ (Body-Ende, läuft nur auf /teppichreinigung-buchen/)
+  - 4145 – Vertrauenszeile + Schritt 3 (Übersicht) überspringen → direkt Kasse, über dem Buchungsformular + Platzhalter Anmerkungsfeld „Wunschtag oder Uhrzeit…“ (Body-Ende, läuft nur auf /teppichreinigung-buchen/)
 
 ## Regeln
 - Führend ist der Live-Stand auf der Webseite. Nach jeder Änderung dort hier neu sichern.

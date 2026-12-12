@@ -24,3 +24,50 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<script>
+/* Schritt 3 (Übersicht) überspringen: direkt zur Kasse, wenn kein offener Mindestwert-Haken (Cem 12.12.2026) */
+(function(){
+  if (!/^\/teppichreinigung-buchen\/?$/.test(location.pathname)) return;
+  var ov = null;
+  function form(){ return document.querySelector('.tf-form:not(.tf-compact)'); }
+  function zeig(an){
+    if (!ov){ ov = document.createElement('div'); ov.id = 'tf-skip-ov'; ov.innerHTML = '<div>Einen Moment – wir öffnen die Kasse …</div>'; document.body.appendChild(ov); }
+    ov.style.display = an ? 'flex' : 'none';
+  }
+  function start(){
+    var f = form(); if (!f) return;
+    var p3 = f.querySelector('.tf-panel[data-panel="3"]'), sub = f.querySelector('#tf-submit');
+    var b2 = f.querySelector('.tf-panel[data-panel="2"] [data-next]');
+    if (b2) b2.textContent = 'Weiter zur Kasse';
+    if (!p3 || !sub) return;
+    var aktiv = false;
+    new MutationObserver(function(){
+      var jetzt = p3.classList.contains('is-active');
+      if (jetzt && !aktiv){
+        setTimeout(function(){
+          var box = f.querySelector('#tf-min-order'), acc = f.querySelector('#tf-accept-min');
+          var offen = box && !box.hidden && acc && !acc.checked;
+          if (offen) return;               /* Mindestwert noch nicht bestätigt: Übersicht bleibt sichtbar */
+          zeig(true); sub.click();
+        }, 80);
+      }
+      aktiv = jetzt;
+    }).observe(p3, { attributes:true, attributeFilter:['class'] });
+    new MutationObserver(function(){
+      if (!sub.classList.contains('is-loading') && ov && ov.style.display === 'flex') zeig(false);  /* Fehler: Übersicht mit Meldung zeigen */
+    }).observe(sub, { attributes:true, attributeFilter:['class'] });
+    /* Kopfzeile am Handy: "von 3" -> "von 2" */
+    var t = setInterval(function(){
+      var sp = document.querySelector('.tf-zurueck-leiste span'); if (!sp) return;
+      clearInterval(t);
+      var fix = function(){ if (/von 3/.test(sp.textContent)) sp.textContent = sp.textContent.replace('von 3', 'von 2'); };
+      fix(); new MutationObserver(fix).observe(sp, { childList:true, characterData:true, subtree:true });
+    }, 300);
+    window.addEventListener('pageshow', function(e){
+      if (e.persisted && p3.classList.contains('is-active')){ zeig(false); var z = p3.querySelector('[data-prev]'); if (z) z.click(); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<style>#tf-skip-ov{position:fixed;inset:0;background:rgba(255,255,255,.92);z-index:999998;display:none;align-items:center;justify-content:center;font-size:17px;font-weight:600;color:#10214E;text-align:center;padding:20px}</style>

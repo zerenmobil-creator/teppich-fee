@@ -1,2 +1,3 @@
 Titel: Vertrauenszeile Buchungsseite (Cem 12.12.2026)
 Status: publish
+Inhalt: Vertrauenszeile + Platzhalter + Schritt 3 überspringen
