@@ -621,7 +621,7 @@ document.addEventListener('click',function(e){
   function form(){return document.querySelector('.tf-form:not(.tf-compact)');}
   function pickupPlz(){var f=form();return f&&f.querySelector('[data-address="pickup"] [data-field="plz"]');}
   function zahl(t){var n=parseFloat(String(t||'').replace(/[^0-9,]/g,'').replace(',','.'));return isNaN(n)?0:n;}
-  function summen(){var f=form(),sub=0,hand=0;f.querySelectorAll('.tf-carpet').forEach(function(c){sub+=zahl((c.querySelector('[data-carpet-price]')||{}).textContent);var t=c.querySelector('[data-type]:checked');if(t&&t.value==='auto'){var w=parseFloat(c.querySelector('[data-width]').value)||0,l=parseFloat(c.querySelector('[data-length]').value)||0;hand+=w*l/10000*((Number(D.rateHand)||16)-(Number(D.rateAuto)||8));}});return {sub:sub,hand:sub+hand,autoDa:hand>0};}
+  function summen(){var f=form(),sub=0,hand=0;f.querySelectorAll('.tf-carpet').forEach(function(c){sub+=zahl((c.querySelector('[data-carpet-price]')||{}).textContent);var t=c.querySelector('[data-type]:checked');if(t&&t.value==='auto'&&c.dataset.tfFee!=='1'){var w=parseFloat(c.querySelector('[data-width]').value)||0,l=parseFloat(c.querySelector('[data-length]').value)||0;hand+=w*l/10000*((Number(D.rateHand)||16)-(Number(D.rateAuto)||8));}});return {sub:sub,hand:sub+hand,autoDa:hand>0};}
   var pop=null;
   function bauen(){
     if(pop){return pop;}
@@ -633,7 +633,7 @@ document.addEventListener('click',function(e){
     pop.querySelector('input').addEventListener('input',pruefen);
     pop.querySelector('.tf-pop-go').addEventListener('click',weiter);
     pop.querySelector('.tf-pop-opts').addEventListener('click',function(e){var o=e.target.closest('[data-opt]');if(!o){return;}var k=o.dataset.opt;
-      if(k==='hand'){form().querySelectorAll('.tf-carpet [data-type][value="hand"]').forEach(function(r){if(!r.checked){r.click();}});zu();setTimeout(weiter,250);}
+      if(k==='hand'){form().querySelectorAll('.tf-carpet [data-type][value="hand"]').forEach(function(r){var cc=r.closest('.tf-carpet');if(!r.checked&&!(cc&&cc.dataset.tfFee==='1')){r.click();}});zu();setTimeout(weiter,250);}
       if(k==='mehr'){zu();var a=form().querySelector('#tf-add-carpet');if(a){a.click();}}
       if(k==='diff'){ausgleich=true;zu();weiter();}
       if(k==='pakete'){paketListe();}
@@ -668,14 +668,16 @@ document.addEventListener('click',function(e){
     if(s.sub>=min||ausgleich){msg.textContent='✓ Super, wir holen bei Ihnen ab!';go.hidden=false;return;}
     var diff=min-s.sub;
     msg.innerHTML='✓ Wir holen bei Ihnen ab.<br>Der Mindestbestellwert für Ihre PLZ beträgt <b>'+euro(min)+'</b>. Ihnen fehlen noch <b>'+euro(diff)+'</b>.';
-    var h='',hand=s.autoDa&&s.hand>=min;
-    if(hand){h+='<button type="button" class="tf-pop-opt" data-opt="hand"><b><span class="tf-pop-l">A</span>Auf Handwäsche wechseln</b><small>Neuer Preis: '+euro(s.hand)+'</small></button>';}
-    h+='<button type="button" class="tf-pop-opt" data-opt="mehr"><b><span class="tf-pop-l">'+(hand?'B':'A')+'</span>Weiteren Teppich hinzufügen</b><small>Mehrere Teppiche zusammen reinigen lassen</small></button>';
-    var buch='ABCDE', k=hand?2:1;
+    var L=[],hand=s.autoDa&&s.hand>=min;
+    if(hand){L.push('<button type="button" class="tf-pop-opt" data-opt="hand"><b><span class="tf-pop-l">§</span>Auf Handwäsche wechseln</b><small>Neuer Preis: '+euro(s.hand)+'</small></button>');}
+    L.push('<button type="button" class="tf-pop-opt" data-opt="mehr"><b><span class="tf-pop-l">§</span>Weiteren Teppich hinzufügen</b><small>Mehrere Teppiche zusammen reinigen lassen</small></button>');
     var pp2=paketPreis('kids'), pp3=paketPreis('pets'), pz=Math.max(pp2,pp3);
     if(pz>0){var neuP=s.sub+pz; var zeile=neuP<min?euro(neuP)+' + '+euro(min-neuP)+' Ausgleich = '+euro(min):'Neuer Preis: '+euro(neuP)+' – Mindestbestellwert erreicht';
-      h+='<div class="tf-pop-opt tf-pop-pkg"><b><span class="tf-pop-l">'+buch[k++]+'</span>Zusatzpaket dazubuchen (+'+euro(pz)+')</b><small>'+zeile+'</small><span class="tf-pop-pkg-btns">'+(pp2>0?'<button type="button" data-opt="pkg:kids">👶 Kleinkinderpaket</button>':'')+(pp3>0?'<button type="button" data-opt="pkg:pets">🐶 Haustierpaket</button>':'')+'</span></div>';}
-    h+='<button type="button" class="tf-pop-opt" data-opt="diff"><b><span class="tf-pop-l">'+buch[k]+'</span>Differenz von '+euro(diff)+' übernehmen</b><small>Gesamtpreis: '+euro(min)+'</small></button>';
+      L.push('<div class="tf-pop-opt tf-pop-pkg"><b><span class="tf-pop-l">§</span>Zusatzpaket dazubuchen (+'+euro(pz)+')</b><small>'+zeile+'</small><span class="tf-pop-pkg-btns">'+(pp2>0?'<button type="button" data-opt="pkg:kids">👶 Kleinkinderpaket</button>':'')+(pp3>0?'<button type="button" data-opt="pkg:pets">🐶 Haustierpaket</button>':'')+'</span></div>');}
+    var dOpt='<button type="button" class="tf-pop-opt" data-opt="diff"><b><span class="tf-pop-l">§</span>Differenz von '+euro(diff)+' übernehmen</b><small>Gesamtpreis: '+euro(min)+'</small></button>';
+    /* Cem 12.12.: kleiner Fehlbetrag (bis 10 €) -> Differenz zuerst */
+    if(diff<=10){L.unshift(dOpt);}else{L.push(dOpt);}
+    var kk=0,h=L.map(function(x){return x.replace('§','ABCDE'.charAt(kk++));}).join('');
     letzteMin=min; letzteSub=s.sub;
     opts.innerHTML=h;opts.className='tf-pop-opts an';
   }
@@ -836,6 +838,6 @@ function popup(el){var n=el;while(n&&n!==document.body){if(n.innerText&&n.innerT
 var plzGemeldet={};
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
 if(t.closest('.tf-fee-btn')&&!t.closest('.tf-compact')){ev('teppichfee_entscheidet');return;}
-var b=t.closest('button');if(!b)return;var p=popup(b);if(!p)return;var tx=(b.innerText||'').trim();var m=/^([A-D])\s*\n?/.exec(tx);if(m&&tx.length>3){ev('mindestwert_option',{option:m[1]});}},true);
+var b=t.closest('button');if(!b)return;var p=popup(b);if(!p)return;var tx=(b.innerText||'').trim();var oe=t.closest('[data-opt]');var MO={hand:'Handwaesche',mehr:'Weiterer Teppich',diff:'Differenz'};if(oe){var ok=oe.dataset.opt;var nm=MO[ok]||(ok.indexOf('pkg:')===0?'Zusatzpaket':'');if(nm){ev('mindestwert_option',{option:nm});}}},true);
 document.addEventListener('input',function(e){var i=e.target;if(!i||i.tagName!=='INPUT')return;var p=popup(i);if(!p)return;setTimeout(function(){var v=String(i.value||'').replace(/\D/g,'');if(v.length===5&&p.innerText.indexOf('außerhalb')>-1&&!plzGemeldet[v]){plzGemeldet[v]=1;ev('plz_ausserhalb',{plz_bereich:v.slice(0,3)});}},400);},true);
 })();</script>
